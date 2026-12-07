@@ -67,6 +67,10 @@ Foot roll maps the plotted target q_foot to the ankle a=q_foot+R_foot(ankle_rest
 Sources
 leg_proxy/scripts/fit_legs.py and build_scene.py; leg_proxy_v2/scripts/refit.py and improve_scene.py; leg_proxy_v3/scripts/align_geometry.py and build_scene.py; leg_proxy_v3/diagnostics/leg_fit.json; leg_proxy_v3/scene/trex_leg_proxy.blend. Illustrations and path samples: leg_proxy_v3/slide6_breakdown/scripts/render_assets.py and diagnostics/foot_paths.json. Source fossil: Tyrannosaurus Rex skeleton by Rigsters, CC BY 4.0, https://sketchfab.com/3d-models/tyrannosaurus-rex-skeleton-77e21c4e5d65468bbe11780ae0557b95 .
 
+
+3D trajectory render (December 7)
+Left panel: walk. Right panel: run. Both show the actual leg_proxy_v3 rig at half speed, in an in-place anatomical frame (Travel=0). Mint traces the left foot ball joint, gold traces the left knee. Matching spheres are attached to the evaluated joint positions. Pale rods connect hip, knee, ankle and foot ball, revealing articulation through translucent fitted bone surfaces. The right leg is faint context. Curves contain 4 evaluated samples per original frame and close over one gait period. Video samples at half-frame increments, encoded at 24 fps; walk loop 4 seconds and run loop 2.5 seconds. The foot path is the actual articulated foot-ball trajectory; knee motion is the IK result. No text annotations or equations are used in this motion section. Original scene and all other slides are unchanged.
+
 ---
 
 ## Slide 7
@@ -95,28 +99,38 @@ Sources: body_model/scripts/build.py (deck, mesh, glazing, bumper), details.py (
 ---
 
 ## Slide 9
+<!-- slide: slide-wl4jec1e -->
+
+---
+
+## Slide 10
+<!-- slide: slide-4av4j8su -->
+
+---
+
+## Slide 11
 <!-- slide: slide-r4ovt0fa -->
 
 Radius: default 0.14766194, minimum 0.100, maximum 0.170. Zero edit means the scan-aligned default. Scan alpha fades 1 to 0.05 in 1.5 seconds, followed by a one-frame proxy reveal and a five-second radius sweep. Native bone lengths, shoulder anchor and five sphere contacts are preserved. Source scan: Löwe by noe-3d.at, Sketchfab, CC-BY-NC-4.0. https://sketchfab.com/3d-models/lowe-4afeca000f444619ad581a30aa4fd17e ; https://creativecommons.org/licenses/by-nc/4.0/
 
 ---
 
-## Slide 10
+## Slide 12
 <!-- slide: slide-f4eaxfli -->
 
 ---
 
-## Slide 11
+## Slide 13
 <!-- slide: slide-0wefw680 -->
 
 ---
 
-## Slide 12
+## Slide 14
 <!-- slide: slide-vt01e3w4 -->
 
 ---
 
-## Slide 13
+## Slide 15
 <!-- slide: slide-242 -->
 
 REUSABLE GEOMETRIC BREAKDOWN TEMPLATE
@@ -128,7 +142,7 @@ Reference: slide 4 of this DeckWerk project, as inspected on 2026-12-06. Its fit
 
 ---
 
-## 14 · Agentic graphics: program synthesis
+## 16 · Agentic graphics: program synthesis
 <!-- slide: slide-263 -->
 
 Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.
