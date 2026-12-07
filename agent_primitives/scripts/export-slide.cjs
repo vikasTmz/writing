@@ -1,9 +1,10 @@
-// Export all configured slide menus without modifying their DeckWerk decks.
+// Export configured slides without modifying their DeckWerk decks.
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { slideMenus, canvas } = require('./slide-menus.cjs');
+const { slideMenus, standaloneSlides, canvas } = require('./slide-menus.cjs');
+const { markMonochromeImages } = require('./slide-theme.cjs');
 
 const root = path.resolve(__dirname, '..');
 const staged = [];
@@ -11,8 +12,18 @@ const urlPath = value => value.split(path.sep).map(part => encodeURIComponent(pa
 
 try {
   const layout = JSON.parse(fs.readFileSync(path.join(root, 'layout.json'), 'utf8'));
-  const menus = slideMenus(layout, root);
-  if (!menus.length) throw Error('No slide-menu embeds configured in layout.json.');
+  let menus = [...slideMenus(layout, root), ...standaloneSlides(layout, root)];
+  const args = process.argv.slice(2);
+  if (args.length) {
+    if (args.length !== 2 || args[0] !== '--embed') throw Error('Usage: npm run export:slide -- [--embed key]');
+    menus = menus.filter(menu => menu.key === args[1]);
+  }
+  if (!menus.length) throw Error('No matching DeckWerk slide embeds configured in layout.json.');
+  const destinations = new Set();
+  for (const menu of menus) for (const slide of menu.exports) {
+    if (destinations.has(slide.src)) throw Error(`Multiple embeds export to ${slide.src}. Choose a unique src.`);
+    destinations.add(slide.src);
+  }
   const candidates = process.env.SLIDE_AGENT ? [process.env.SLIDE_AGENT] : [
     ...(process.env.PATH || '').split(path.delimiter).map(dir => path.join(dir, 'slide-agent')),
     path.join(os.homedir(), 'Downloads/deckwerk/bin/slide-agent')
@@ -24,7 +35,7 @@ try {
   if (!cli) throw Error('DeckWerk CLI not found. Set SLIDE_AGENT to the full path of deckwerk/bin/slide-agent (see README.md).');
 
   // Validate every export before replacing any existing slide files.
-  for (const menu of menus) for (const slide of menu.slides) {
+  for (const menu of menus) for (const slide of menu.exports) {
     console.log(`Exporting ${slide.label}: slide ${slide.number} from ${path.relative(root, menu.deck)}…`);
     const result = spawnSync(cli, ['inspect', menu.deck, '--html', '--slide', String(slide.number)], {
       cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024
@@ -39,17 +50,19 @@ try {
       throw Error(`Unexpected export for ${slide.label} (slide ${slide.number}); existing slides kept.`);
     }
     canvas(html);
+    html = markMonochromeImages(html, menu.deck);
     if (slide.syncVideos) html = html.replace(/<section\b(?=[^>]*\bdata-slide-id=)/i, '<section data-sync-videos="true"');
     const output = path.join(root, slide.src);
     const base = urlPath(path.relative(path.dirname(output), menu.deck)) + '/';
     const wrapper = urlPath(path.relative(menu.deck, path.join(root, 'slides/embed.js')));
+    const themeScript = urlPath(path.relative(menu.deck, path.join(root, 'slides/theme.js')));
     html = html.replace(/<base\b[^>]*>/i, `<base href="${base}">`);
     html = html.replace(/<\/head>/i, `<style>
 html, body { width:100%; height:100%; margin:0; padding:0; overflow:hidden; background:transparent; }
 section.slide { position:absolute; transform-origin:top left; box-shadow:none; margin:0; }
 </style>
 </head>`);
-    html = html.replace(/<\/body>/i, `<script src="${wrapper}"></script>\n</body>`);
+    html = html.replace(/<\/body>/i, `<script src="${themeScript}"></script>\n<script src="${wrapper}"></script>\n</body>`);
     staged.push({ output, temporary: `${output}.${process.pid}.tmp`, html });
   }
   for (const item of staged) {
@@ -61,7 +74,7 @@ section.slide { position:absolute; transform-origin:top left; box-shadow:none; m
   const build = spawnSync(process.execPath, [path.join(__dirname, 'build.cjs')], { cwd: root, stdio: 'inherit' });
   if (build.error) throw build.error;
   if (build.status !== 0) throw Error('Slides were exported, but the page build failed. Fix the reported content error and run npm run build.');
-  console.log('Slide menus updated. Refresh your browser.');
+  console.log('Slides updated. Refresh your browser.');
 } catch (error) {
   console.error(`Export failed: ${error.message}`);
   process.exitCode = 1;

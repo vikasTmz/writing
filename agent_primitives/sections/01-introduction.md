@@ -1,11 +1,11 @@
-Experiments with coding agents to produce expressive, compact, and editable 3D scenes.
+We examine the capability of *agents* to produce expressive, compact, and editable 3D scenes. Modern agents combine LLMs, VLMs, and coding agents. These systems can "reason", write code, and operate graphics tools to create, edit, and evaluate visual content, using feedback to iteratively refine their outputs.
+
+We put them to the test, on various ill-posed inverse graphics problem. We give the agent either a mesh (typically scanned) or multi-view images, and ask it to approximate the geometry, appearance, and motion using analytic primitives, parametric curves and surfaces, and procedural functions. The agent accounts for user desired edits when generating these editable, structured shape representations. It exposes interpretable parameter(s) to facilitate edits.
+
+</br>
 
 {{embed:geometry-slide}}
 
+</br>
 
-In the above examples, we give the agent a mesh (typically scanned), and ask it to approximate the geometry, appearance, and motion using analytic primitives, parametric curves and surfaces, and procedural functions. The agent accounts for user desired edits when generating these editable, structured shape representations. It exposes interpretable parameter(s) to facilitate edits.
 
-<!-- 
-    Click on "edit tail" → "geometry/ pose" to see shape editing and pose authoring on the fitted tail primitives, along with the exposed parameters.
-    Click on "edit mandible" to see shape editing on the fitted mandible primitives, along with the exposed parameters.
-    T-Rex mesh source. -->

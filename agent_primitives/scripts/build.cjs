@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { Marked } = require('../assets/vendor/marked.cjs');
-const katex = require('../assets/vendor/katex/katex.cjs');
+const renderMath = require('./math.cjs');
 const { slideMenus, renderMenu } = require('./slide-menus.cjs');
 const root = path.resolve(__dirname, '..');
 const escape = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -41,7 +41,7 @@ try {
       if (match) return { type: this.name || (display ? 'displayMath' : 'inlineMath'), raw: match[0], text: match[1].trim() };
     },
     renderer(token) {
-      const html = katex.renderToString(token.text, { displayMode: display, throwOnError: true, trust: false, output: 'htmlAndMathml' });
+      const html = renderMath(token.text, display);
       return display ? `<div class="math-display">${html}</div>\n` : html;
     }
   });
@@ -57,8 +57,9 @@ try {
       let content;
       if (embed.type === 'slide-menu') {
         let frameId = `slide-frame-${token.key}`, suffix = 2;
-        while (ids.has(frameId)) frameId = `slide-frame-${token.key}-${suffix++}`;
+        while (ids.has(frameId) || ids.has(`${frameId}-secondary`)) frameId = `slide-frame-${token.key}-${suffix++}`;
         ids.add(frameId);
+        ids.add(`${frameId}-secondary`);
         content = renderMenu(menus.get(token.key), root, escape, frameId);
       } else if (embed.type === 'slide') {
         if (!(embed.width > 0 && embed.height > 0)) throw Error(`Embed ${token.key} needs width and height.`);
@@ -107,7 +108,7 @@ try {
 <script src="assets/theme.js"></script>
 <script defer src="assets/navigation.js"></script>
 <script defer src="assets/slide-menu.js"></script>
-<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="preload" href="assets/fonts/stix-two/STIXTwoMath-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/navigation.css">
 <link rel="stylesheet" href="assets/slide-menu.css">

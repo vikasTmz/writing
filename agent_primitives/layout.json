@@ -17,9 +17,22 @@
     {
       "file": "sections/02-formulation.md",
       "id": "formulation"
+    },
+    {
+      "file": "sections/03-related_work.md",
+      "id": "related-work"
     }
   ],
   "embeds": {
+    "agentic-graphics": {
+      "type": "slide",
+      "title": "Synthesizing editable scene programs",
+      "deck": "gpt_proxy_geom",
+      "slide": 14,
+      "src": "slides/agentic-graphics.html",
+      "width": 1540,
+      "height": 700
+    },
     "geometry-slide": {
       "type": "slide-menu",
       "title": "Shape editing examples",
@@ -27,24 +40,24 @@
       "slides": [
         {
           "label": "T-Rex tail",
-          "slide": 1
+          "slide": 1,
+          "secondarySlide": 2
         },
         {
           "label": "T-Rex head",
-          "slide": 3
+          "slide": 3,
+          "secondarySlide": 4
         },
         {
           "label": "T-Rex legs",
-          "slide": 5
+          "slide": 5,
+          "secondarySlide": 6
         },
         {
           "label": "Hatchback",
           "slide": 7,
-          "syncVideos": true
-        },
-        {
-          "label": "Lion",
-          "slide": 8
+          "syncVideos": true,
+          "secondarySlide": 8
         }
       ]
     }

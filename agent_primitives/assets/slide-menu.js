@@ -3,18 +3,34 @@
   document.querySelectorAll('.slide-menu').forEach(menu => {
     const buttons = [...menu.querySelectorAll('button[data-slide-src]')];
     if (!buttons.length) return;
-    const frame = document.getElementById(buttons[0].getAttribute('aria-controls'));
+    const frame = document.getElementById(buttons[0].getAttribute('aria-controls').split(/\s+/)[0]);
+    const secondary = menu.dataset.secondaryFrame ? document.getElementById(menu.dataset.secondaryFrame) : null;
     const key = menu.dataset.slideMenuKey;
     if (!frame || !key) return;
     let selected = null;
+    let secondarySrc = null;
     const select = button => {
       if (selected === button) return;
-      // Reuse one iframe: navigating unloads the old slide and its media.
+      // Reuse each iframe: navigating unloads the old slide and its media.
       // Hidden examples never load or continue playing in the background.
       frame.title = button.dataset.slideTitle;
       frame.style.setProperty('--ratio', button.dataset.slideRatio);
       frame.src = button.dataset.slideSrc;
       frame.hidden = false;
+      if (secondary) {
+        const src = button.dataset.secondarySrc || null;
+        if (src) {
+          secondary.title = button.dataset.secondaryTitle;
+          secondary.style.setProperty('--ratio', button.dataset.secondaryRatio);
+          if (src !== secondarySrc) secondary.src = src;
+          secondary.hidden = false;
+        } else {
+          // Hiding alone leaves media playing. Unload a removed pairing.
+          if (secondarySrc) secondary.src = 'about:blank';
+          secondary.hidden = true;
+        }
+        secondarySrc = src;
+      }
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       selected = button;
     };

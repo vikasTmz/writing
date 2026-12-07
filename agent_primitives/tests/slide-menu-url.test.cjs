@@ -4,20 +4,21 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function setup(href, keys = ['geometry-slide'], denyHistory = false) {
+function setup(href, keys = ['geometry-slide'], denyHistory = false, pairs = null) {
   const events = {}, pushes = [], navigations = [];
   const menus = keys.map((key, index) => {
     const frame = { loads: [], hidden: true, style: { setProperty(name, value) { this[name] = value; } }, set src(value) { this.loads.push(value); } };
+    const secondary = { loads: [], hidden: true, style: { setProperty(name, value) { this[name] = value; } }, set src(value) { this.loads.push(value); } };
     const buttons = ['t-rex', 'lion', 'hatchback'].map((id, i) => ({
-      attrs: { 'aria-controls': `frame-${index}`, 'aria-pressed': String(i === 0) },
-      dataset: { slideId: id, slideSrc: `${key}-${id}.html`, slideTitle: id, slideRatio: '16/9' },
+      attrs: { 'aria-controls': `frame-${index}${pairs ? ` frame-${index}-secondary` : ''}`, 'aria-pressed': String(i === 0) },
+      dataset: { slideId: id, slideSrc: `${key}-${id}.html`, slideTitle: id, slideRatio: '16/9', ...(pairs?.[i] ? { secondarySrc: `${key}-${pairs[i]}.html`, secondaryTitle: `${id} lower`, secondaryRatio: i === 0 ? '4/3' : '16/9' } : {}) },
       events: {},
       getAttribute(name) { return this.attrs[name]; },
       setAttribute(name, value) { this.attrs[name] = value; },
       addEventListener(name, callback) { this.events[name] = callback; },
       focus() { this.focused = true; }
     }));
-    return { frame, buttons, dataset: { slideMenuKey: key }, hidden: true, querySelectorAll: () => buttons };
+    return { frame, secondary, buttons, dataset: { slideMenuKey: key, ...(pairs ? { secondaryFrame: `frame-${index}-secondary` } : {}) }, hidden: true, querySelectorAll: () => buttons };
   });
   const location = { href, assign(value) { navigations.push(value); this.href = value; } };
   const history = { state: { preserved: true }, pushState(state, _, value) {
@@ -26,7 +27,7 @@ function setup(href, keys = ['geometry-slide'], denyHistory = false) {
   } };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../assets/slide-menu.js'), 'utf8'), {
     URL,
-    document: { querySelectorAll: () => menus, getElementById: id => menus[Number(id.split('-')[1])].frame },
+    document: { querySelectorAll: () => menus, getElementById: id => menus[Number(id.split('-')[1])][id.endsWith('-secondary') ? 'secondary' : 'frame'] },
     window: { location, history, addEventListener(name, callback) { events[name] = callback; } }
   });
   return { menus, events, location, pushes, navigations };
@@ -77,4 +78,38 @@ test('local-file URLs restore selections and have a navigation fallback for rest
   assert.deepEqual(env.menus[0].frame.loads, ['geometry-slide-lion.html']);
   env.menus[0].buttons[2].events.click();
   assert.equal(env.navigations[0], 'file:///project/index.html?geometry-slide=hatchback#introduction');
+});
+
+test('paired viewers restore from the URL, switch together, and unload absent pairings', () => {
+  const env = setup('https://example.org/?geometry-slide=lion', ['geometry-slide'], false, [2, 4, null]);
+  const menu = env.menus[0];
+  assert.deepEqual(menu.secondary.loads, ['geometry-slide-4.html']);
+  assert.equal(menu.secondary.hidden, false);
+  menu.buttons[0].events.click();
+  assert.equal(menu.frame.loads.at(-1), 'geometry-slide-t-rex.html');
+  assert.equal(menu.secondary.loads.at(-1), 'geometry-slide-2.html');
+  assert.equal(menu.secondary.title, 't-rex lower');
+  assert.equal(menu.secondary.style['--ratio'], '4/3');
+  menu.buttons[2].events.click();
+  assert.equal(menu.secondary.hidden, true);
+  assert.equal(menu.secondary.loads.at(-1), 'about:blank');
+  env.location.href = 'https://example.org/?geometry-slide=lion'; env.events.popstate();
+  assert.equal(menu.secondary.hidden, false);
+  assert.equal(menu.secondary.loads.at(-1), 'geometry-slide-4.html');
+  assert.equal(menu.secondary.style['--ratio'], '16/9');
+});
+
+test('a shared lower slide stays loaded while the upper selection changes', () => {
+  const env = setup('https://example.org/', ['geometry-slide'], false, [2, 2, 2]);
+  env.menus[0].buttons[1].events.click();
+  env.menus[0].buttons[2].events.click();
+  assert.equal(env.menus[0].frame.loads.length, 3);
+  assert.deepEqual(env.menus[0].secondary.loads, ['geometry-slide-2.html']);
+  assert.equal(env.menus[0].secondary.title, 'hatchback lower');
+});
+
+test('a missing initial pairing leaves the lower frame unloaded', () => {
+  const env = setup('https://example.org/', ['geometry-slide'], false, [null, 2, 4]);
+  assert.equal(env.menus[0].secondary.hidden, true);
+  assert.deepEqual(env.menus[0].secondary.loads, []);
 });

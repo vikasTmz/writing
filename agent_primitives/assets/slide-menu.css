@@ -1,4 +1,6 @@
 .slide-frame[hidden] { display: none; }
+.slide-viewers { display: grid; gap: 16px; }
+.slide-viewers > .slide-frame { min-width: 0; }
 .slide-menu:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
@@ -9,10 +11,11 @@
   appearance: none;
   border: 1px solid var(--line);
   border-radius: 4px;
-  padding: 7px 15px;
+  padding: 6px 12px;
   background: transparent;
   color: var(--muted);
   font: inherit;
+  font-family: var(--ui-font);
   font-size: 14px;
   line-height: 1.5;
   cursor: pointer;

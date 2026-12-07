@@ -1,7 +1,7 @@
 /* A quiet section rail, following the LiftingSVG navigation. */
 .post-section { scroll-margin-top: 28px; min-width: 0; }
 .post-section:focus:not(:focus-visible) { outline: none; }
-.pnav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 25px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.5; }
+.pnav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 25px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-family: var(--ui-font); font-size: 13px; line-height: 1.5; }
 .pnav a { color: var(--muted); text-decoration: none; padding: 5px 0; }
 .pnav a:hover, .pnav a[aria-current="location"] { color: var(--text); }
 .pnav a[aria-current="location"] { text-decoration: underline; text-underline-offset: 5px; }
@@ -21,11 +21,12 @@
   .pnav:hover .pnav-label, .pnav:focus-within .pnav-label { opacity: 1; transform: none; pointer-events: auto; }
 }
 .citation-group { white-space: nowrap; font-size: .9em; font-variant-numeric: tabular-nums; }
-.reference-list { margin: 0; padding-left: 2.4em; font-size: 14px; line-height: 1.7; }
+.references-section { max-width: var(--reading-width); margin-left: auto; margin-right: auto; font-family: var(--article-font); font-size: 16px; }
+.reference-list { margin: 0; padding-left: 2.4em; font-size: 16px; line-height: 1.65; }
 .reference-list > li { padding-left: .35em; margin-bottom: 20px; scroll-margin-top: 28px; overflow-wrap: anywhere; }
-.reference-list > li::marker { content: "[" counter(list-item) "] "; color: var(--muted); font-size: 12px; }
-.reference-backlinks { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-top: 3px; font-size: 12px; }
-.references-download, .references-status { margin-top: 18px; color: var(--muted); font-size: 13px; }
+.reference-list > li::marker { content: "[" counter(list-item) "] "; color: var(--muted); font-size: 16px; }
+.reference-backlinks { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-top: 3px; font-family: var(--ui-font); font-size: 12px; }
+.references-download, .references-status { margin-top: 18px; color: var(--muted); font-size: 16px; }
 .citation:target, .reference-list > li:target { outline: 1px solid var(--link); outline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) { .pnav-dot, .pnav-label { transition: none; } }
 @media print { .pnav { display: none; } .page { width: 100%; } }

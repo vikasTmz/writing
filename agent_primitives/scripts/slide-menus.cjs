@@ -9,20 +9,32 @@ function slideMenus(layout, root) {
     const deck = path.resolve(root, embed.deck);
     if (!deck.startsWith(root + path.sep) || !fs.statSync(deck).isDirectory()) throw Error(`Deck must be a folder inside the project: ${embed.deck}`);
     if (!Array.isArray(embed.slides) || !embed.slides.length) throw Error(`Slide menu ${key} needs at least one slide.`);
-    const numbers = new Set();
     const slideIds = new Set();
     const slides = embed.slides.map(item => {
       if (!Number.isInteger(item.slide) || item.slide < 1) throw Error(`Slide menu ${key}: slide must be a positive integer.`);
-      if (numbers.has(item.slide)) throw Error(`Slide menu ${key}: duplicate slide ${item.slide}.`);
-      numbers.add(item.slide);
       if (typeof item.label !== 'string' || !item.label.trim()) throw Error(`Slide ${item.slide} in ${key} needs a button label.`);
       const id = item.id ?? (item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `slide-${item.slide}`);
       if (typeof id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || slideIds.has(id)) throw Error(`Slide menu ${key}: each slide needs a unique lowercase URL id (letters, digits, and hyphens).`);
       slideIds.add(id);
       if (item.syncVideos !== undefined && typeof item.syncVideos !== 'boolean') throw Error(`Slide ${item.slide}: syncVideos must be true or false.`);
-      return { id, number: item.slide, label: item.label, syncVideos: item.syncVideos === true, src: `slides/${key}-${item.slide}.html` };
+      const hasSecondary = item.secondarySlide !== undefined && item.secondarySlide !== null;
+      if (hasSecondary && (!Number.isInteger(item.secondarySlide) || item.secondarySlide < 1)) throw Error(`Slide ${item.slide}: secondarySlide must be a positive integer or null.`);
+      if (item.secondarySyncVideos !== undefined && typeof item.secondarySyncVideos !== 'boolean') throw Error(`Slide ${item.slide}: secondarySyncVideos must be true or false.`);
+      if (!hasSecondary && item.secondarySyncVideos !== undefined) throw Error(`Slide ${item.slide}: secondarySyncVideos requires secondarySlide.`);
+      const secondary = hasSecondary ? {
+        number: item.secondarySlide, label: `${item.label} (lower viewer)`,
+        syncVideos: item.secondarySyncVideos === true,
+        src: `slides/${key}-${item.secondarySlide}-secondary${item.secondarySyncVideos ? '-sync' : ''}.html`
+      } : null;
+      return { id, number: item.slide, label: item.label, syncVideos: item.syncVideos === true, src: `slides/${key}-${item.slide}.html`, secondary };
     });
-    return { key, title: embed.title, deck, slides };
+    const exports = new Map();
+    for (const slide of slides.flatMap(slide => [slide, ...(slide.secondary ? [slide.secondary] : [])])) {
+      const previous = exports.get(slide.src);
+      if (previous && previous.syncVideos !== slide.syncVideos) throw Error(`Slide menu ${key}: slide ${slide.number} has conflicting syncVideos settings.`);
+      exports.set(slide.src, slide);
+    }
+    return { key, title: embed.title, deck, slides, exports: [...exports.values()] };
   });
 }
 
@@ -32,19 +44,43 @@ function canvas(html) {
   return { width: Number(match[1]), height: Number(match[2]) };
 }
 
+// Standalone slide embeds use the same export pipeline as menu slides.
+// Existing src-only slide embeds remain valid and need no DeckWerk export.
+function standaloneSlides(layout, root) {
+  return Object.entries(layout.embeds || {}).filter(([, embed]) => embed.type === 'slide' && embed.deck !== undefined).map(([key, embed]) => {
+    if (typeof embed.deck !== 'string' || !embed.deck.trim()) throw Error(`Slide ${key} needs a deck folder.`);
+    const deck = path.resolve(root, embed.deck);
+    if (!deck.startsWith(root + path.sep) || !fs.statSync(deck).isDirectory()) throw Error(`Deck must be a folder inside the project: ${embed.deck}`);
+    if (!Number.isInteger(embed.slide) || embed.slide < 1) throw Error(`Slide ${key}: slide must be a positive integer.`);
+    if (typeof embed.title !== 'string' || !embed.title.trim()) throw Error(`Slide ${key} needs a title.`);
+    if (typeof embed.src !== 'string' || !/^slides\/[\w-]+\.html$/.test(embed.src)) throw Error(`Slide ${key}: src must be an HTML file directly inside slides/.`);
+    return { key, deck, exports: [{ number: embed.slide, label: embed.title, src: embed.src, syncVideos: false }] };
+  });
+}
+
 function renderMenu(menu, root, escape, frameId) {
-  const slides = menu.slides.map(slide => {
+  const exportedSlide = slide => {
     const file = path.join(root, slide.src);
     if (!fs.existsSync(file)) throw Error(`Slide ${slide.number} (${slide.label}) has not been exported. Run npm run export:slide.`);
     return { ...slide, ...canvas(fs.readFileSync(file, 'utf8')) };
-  });
+  };
+  const slides = menu.slides.map(slide => ({ ...exportedSlide(slide), secondary: slide.secondary ? exportedSlide(slide.secondary) : null }));
   const first = slides[0];
+  const hasSecondary = slides.some(slide => slide.secondary);
+  const secondaryId = `${frameId}-secondary`;
   const title = slide => `${menu.title}: ${slide.label}`;
-  const buttons = slides.map((slide, index) => `<button type="button" class="slide-menu-button" aria-pressed="${index === 0}" aria-controls="${frameId}" data-slide-id="${escape(slide.id)}" data-slide-src="${escape(slide.src)}" data-slide-title="${escape(title(slide))}" data-slide-ratio="${slide.width}/${slide.height}">${escape(slide.label)}</button>`).join('');
-  const frameAttributes = `class="slide-frame" title="${escape(title(first))}" style="--ratio:${first.width}/${first.height}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen`;
-  return `<div class="slide-menu" data-slide-menu-key="${escape(menu.key)}" role="group" aria-label="${escape(menu.title)}" hidden>${buttons}</div>
-<iframe id="${frameId}" ${frameAttributes} hidden></iframe>
-<noscript><iframe src="${escape(first.src)}" ${frameAttributes}></iframe><p>${slides.map(slide => `<a href="${escape(slide.src)}">${escape(slide.label)}</a>`).join(' · ')}</p></noscript>`;
+  const buttons = slides.map((slide, index) => {
+    const secondary = slide.secondary ? ` data-secondary-src="${escape(slide.secondary.src)}" data-secondary-title="${escape(title(slide.secondary))}" data-secondary-ratio="${slide.secondary.width}/${slide.secondary.height}"` : '';
+    return `<button type="button" class="slide-menu-button" aria-pressed="${index === 0}" aria-controls="${frameId}${hasSecondary ? ` ${secondaryId}` : ''}" data-slide-id="${escape(slide.id)}" data-slide-src="${escape(slide.src)}" data-slide-title="${escape(title(slide))}" data-slide-ratio="${slide.width}/${slide.height}"${secondary}>${escape(slide.label)}</button>`;
+  }).join('');
+  const frameAttributes = slide => `class="slide-frame" title="${escape(title(slide))}" style="--ratio:${slide.width}/${slide.height}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen`;
+  const fallback = slide => `<iframe src="${escape(slide.src)}" ${frameAttributes(slide)}></iframe>`;
+  return `<div class="slide-menu" data-slide-menu-key="${escape(menu.key)}"${hasSecondary ? ` data-secondary-frame="${secondaryId}"` : ''} role="group" aria-label="${escape(menu.title)}" hidden>${buttons}</div>
+<div class="slide-viewers">
+<iframe id="${frameId}" ${frameAttributes(first)} hidden></iframe>
+${hasSecondary ? `<iframe id="${secondaryId}" class="slide-frame" title="${escape(menu.title)}: lower viewer" loading="lazy" allow="autoplay; fullscreen" allowfullscreen hidden></iframe>` : ''}
+</div>
+<noscript><div class="slide-viewers">${fallback(first)}${first.secondary ? fallback(first.secondary) : ''}</div><p>${slides.map(slide => `<a href="${escape(slide.src)}">${escape(slide.label)}</a>${slide.secondary ? ` (<a href="${escape(slide.secondary.src)}">lower slide</a>)` : ''}`).join(' · ')}</p></noscript>`;
 }
 
-module.exports = { slideMenus, canvas, renderMenu };
+module.exports = { slideMenus, standaloneSlides, canvas, renderMenu };
