@@ -63,7 +63,8 @@ try {
         content = renderMenu(menus.get(token.key), root, escape, frameId);
       } else if (embed.type === 'slide') {
         if (!(embed.width > 0 && embed.height > 0)) throw Error(`Embed ${token.key} needs width and height.`);
-        content = `<iframe class="slide-frame" src="${escape(embed.src)}" title="${escape(embed.title)}" style="--ratio:${Number(embed.width)}/${Number(embed.height)}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+        const attributes = `class="slide-frame" title="${escape(embed.title)}" style="--ratio:${Number(embed.width)}/${Number(embed.height)}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen`;
+        content = `<iframe ${attributes} data-slide-src="${escape(embed.src)}" hidden></iframe><noscript><iframe ${attributes} src="${escape(embed.src)}"></iframe></noscript>`;
       } else if (embed.type === 'image') content = `<img src="${escape(embed.src)}" alt="${escape(embed.title)}" loading="lazy">`;
       else if (embed.type === 'video') content = `<video src="${escape(embed.src)}" aria-label="${escape(embed.title)}" controls playsinline preload="metadata"></video>`;
       else throw Error(`Unsupported embed type: ${embed.type}`);
@@ -107,6 +108,7 @@ try {
 <title>${escape(layout.title)}</title>
 <script src="assets/theme.js"></script>
 <script defer src="assets/navigation.js"></script>
+<script defer src="assets/slide-viewer.js"></script>
 <script defer src="assets/slide-menu.js"></script>
 <link rel="preload" href="assets/fonts/stix-two/STIXTwoMath-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">

@@ -8,6 +8,7 @@
 <title>[WIP] Modeling shapes and motions with coding agents</title>
 <script src="assets/theme.js"></script>
 <script defer src="assets/navigation.js"></script>
+<script defer src="assets/slide-viewer.js"></script>
 <script defer src="assets/slide-menu.js"></script>
 <link rel="preload" href="assets/fonts/stix-two/STIXTwoMath-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
@@ -38,7 +39,7 @@
 </br></section>
 <section class="post-section" id="formulation" aria-label="1. Agentic Graphics" tabindex="-1">
 <h2 id="1-agentic-graphics">1. Agentic Graphics</h2>
-<figure class="media"><iframe class="slide-frame" src="slides/agentic-graphics.html" title="Synthesizing editable scene programs" style="--ratio:1540/700" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></figure>
+<figure class="media"><iframe class="slide-frame" title="Synthesizing editable scene programs" style="--ratio:1540/700" loading="lazy" allow="autoplay; fullscreen" allowfullscreen data-slide-src="slides/agentic-graphics.html" hidden></iframe><noscript><iframe class="slide-frame" title="Synthesizing editable scene programs" style="--ratio:1540/700" loading="lazy" allow="autoplay; fullscreen" allowfullscreen src="slides/agentic-graphics.html"></iframe></noscript></figure>
 </br><p>Let the agent generate an executable graphics program <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>γ</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>γ</mi><mi>m</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Gamma=(\gamma_1,\ldots,\gamma_m)</annotation></semantics></math></span>, where the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\gamma_i</annotation></semantics></math></span> are program statements that construct geometry, hierarchy, materials, animation, constraints, etc. A compiler/interpreter <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">𝒞</mi></mrow><annotation encoding="application/x-tex">\mathcal C</annotation></semantics></math></span> executes the program: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi mathvariant="normal">Γ</mi></msub><mo>=</mo><mi mathvariant="normal">𝒞</mi><mo stretchy="false">(</mo><mi mathvariant="normal">Γ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">B_\Gamma = \mathcal C(\Gamma)</annotation></semantics></math></span>. That state can then be rendered: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi mathvariant="normal">Γ</mi></msub><mo>=</mo><mi mathvariant="normal">ℛ</mi><mo stretchy="false">(</mo><msub><mi>B</mi><mi mathvariant="normal">Γ</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I_\Gamma = \mathcal R(B_\Gamma)</annotation></semantics></math></span>.</p>
 <!-- The program-level problem uses the same objective:
 

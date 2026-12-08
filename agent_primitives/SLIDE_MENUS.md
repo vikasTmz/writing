@@ -2,7 +2,7 @@
 
 ## Standalone figures
 
-The formulation section embeds DeckWerk slide 14 with
+The formulation section embeds the slide selected in `layout.json` with
 `{{embed:agentic-graphics}}`. Its `layout.json` entry uses `type: "slide"`,
 `deck`, `slide`, `src`, `width`, and `height`. It displays without menu buttons
 and follows the website's light/dark theme.
@@ -29,7 +29,7 @@ Edit the menu items in `layout.json` under `embeds.geometry-slide.slides`:
 `label` is the button text. `slide` selects the upper viewer and
 `secondarySlide` selects the lower viewer. Both numbers use the slide order
 in the configured DeckWerk `deck` folder. Each button can have a different
-pairing. All current buttons use slide 2 in the lower viewer.
+pairing.
 
 Omit `secondarySlide` or set it to `null` to hide and unload the lower viewer
 for that button. To synchronize all videos within the lower slide, add
@@ -63,3 +63,53 @@ backgrounds baked into media require a transparent or separately rendered asset.
 Theme changes update styles without reloading viewers or restarting videos.
 The original DeckWerk project is unchanged. Run `npm run export:slide` after
 editing the deck to include new exports in this behavior.
+
+## Video loading and optimized exports
+
+Run the same command after editing the deck:
+
+```sh
+npm run export:slide
+```
+
+The exporter now creates optimized VP9 WebM copies under `assets/media/`.
+It needs FFmpeg and ffprobe on your PATH (`brew install ffmpeg` on macOS).
+DeckWerk originals are unchanged. Desktop copies have a maximum long edge of
+1280 pixels; mobile copies use 720 pixels. Transparency, frame rate, and clip
+duration are preserved. The website plays these demonstrations muted.
+If recompression would enlarge an existing silent WebM, the original is copied
+instead. Each JSON manifest records the source, encoding recipe, and output sizes.
+
+Content hashes make these files reusable: unchanged videos are not re-encoded
+on subsequent exports. The first export, or an export with changed videos, takes
+longer. Text-only edits still need just `npm run build`. Publish `assets/media/`
+along with the rest of the website to GitHub Pages; these files are required.
+Older hashed copies are kept so existing deployed exports can still reference
+them. Do not delete a copy while a published slide uses it.
+
+Each viewer starts loading when it enters the viewport. Only the selected menu
+item loads; the lower viewer loads independently when scrolled into view.
+Viewers no longer visible pause playback, and reuse their loaded media when you
+scroll back. A compact “Loading slide…” overlay covers the slide until its
+images have decoded, fonts have loaded, and **every video can start playing**.
+This waits for initial playback readiness, not the complete video downloads.
+Clips start together, with existing named sync groups and `syncVideos` behavior
+preserved. If a clip buffers, playback pauses until it can continue.
+
+The overlay offers Retry after a failed asset or 45 seconds of waiting while
+visible. Reduced-motion users get paused videos with native playback controls.
+Both light and dark themes apply to the overlay. No layout.json changes are
+needed for these improvements.
+
+Validation:
+
+```sh
+node --test tests/*.test.cjs
+# With a preview server running and Playwright available to Node:
+npm run test:slide-loading
+```
+
+The browser test uses Chrome and `http://127.0.0.1:8000` by default. Override
+`SLIDE_TEST_URL` or `SLIDE_TEST_BROWSER` as needed. It checks lazy loading,
+delayed and failed downloads, retry, paired menus, mobile sources, and reduced
+motion. It writes inspection screenshots to `/tmp/slide-*.png`.

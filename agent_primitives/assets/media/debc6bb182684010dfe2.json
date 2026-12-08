@@ -1,0 +1,34 @@
+{
+  "source": "gpt_proxy_geom/assets/trex_legs_hero.1f4e9a1b.webm",
+  "originalBytes": 9092907,
+  "recipe": {
+    "version": 2,
+    "codec": "libvpx-vp9",
+    "desktop": {
+      "edge": 1280,
+      "crf": 30
+    },
+    "mobile": {
+      "edge": 720,
+      "crf": 33
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "file": "debc6bb182684010dfe2-desktop.webm",
+      "bytes": 5330238,
+      "width": 1200,
+      "height": 1000,
+      "duration": 13.542,
+      "retainedOriginal": false
+    },
+    "mobile": {
+      "file": "debc6bb182684010dfe2-mobile.webm",
+      "bytes": 2092845,
+      "width": 720,
+      "height": 600,
+      "duration": 13.542,
+      "retainedOriginal": false
+    }
+  }
+}

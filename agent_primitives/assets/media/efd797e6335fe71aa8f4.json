@@ -1,0 +1,34 @@
+{
+  "source": "gpt_proxy_geom/assets/parametric-damage.2fc96810.webm",
+  "originalBytes": 1537085,
+  "recipe": {
+    "version": 2,
+    "codec": "libvpx-vp9",
+    "desktop": {
+      "edge": 1280,
+      "crf": 30
+    },
+    "mobile": {
+      "edge": 720,
+      "crf": 33
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "file": "efd797e6335fe71aa8f4-desktop.webm",
+      "bytes": 559470,
+      "width": 1280,
+      "height": 800,
+      "duration": 6,
+      "retainedOriginal": false
+    },
+    "mobile": {
+      "file": "efd797e6335fe71aa8f4-mobile.webm",
+      "bytes": 214762,
+      "width": 720,
+      "height": 450,
+      "duration": 6,
+      "retainedOriginal": false
+    }
+  }
+}

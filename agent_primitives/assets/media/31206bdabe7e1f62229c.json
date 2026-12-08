@@ -1,0 +1,34 @@
+{
+  "source": "gpt_proxy_geom/assets/trex_tail_light_orbit.e8e88f60.webm",
+  "originalBytes": 2597317,
+  "recipe": {
+    "version": 2,
+    "codec": "libvpx-vp9",
+    "desktop": {
+      "edge": 1280,
+      "crf": 30
+    },
+    "mobile": {
+      "edge": 720,
+      "crf": 33
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "file": "31206bdabe7e1f62229c-desktop.webm",
+      "bytes": 920236,
+      "width": 1280,
+      "height": 800,
+      "duration": 4,
+      "retainedOriginal": false
+    },
+    "mobile": {
+      "file": "31206bdabe7e1f62229c-mobile.webm",
+      "bytes": 293271,
+      "width": 720,
+      "height": 450,
+      "duration": 4,
+      "retainedOriginal": false
+    }
+  }
+}

@@ -15,7 +15,30 @@
   const groups = new Map();
   const groupStates = new Map();
   const syncAll = slide.dataset.syncVideos === 'true';
+  const token = new URL(window.location.href).searchParams.get('__viewer');
+  const managed = Boolean(token && window.parent !== window);
+  let visible = !managed;
+  let started = false;
+  let assetsReady = false;
+  let failed = false;
+  let lastStatus;
+  let bufferingTimer;
+  const buffering = new Set();
+  const report = type => {
+    if (type === lastStatus) return;
+    lastStatus = type;
+    if (managed) window.parent.postMessage({ source: 'article-slide-media', type, token }, '*');
+  };
+  const fail = error => {
+    failed = true;
+    videos.forEach(video => video.pause());
+    clearTimeout(bufferingTimer);
+    console.error(error.message);
+    report('error');
+  };
   videos.forEach(video => {
+    video.autoplay = false;
+    video.pause();
     video.playsInline = true;
     video.muted = true;
     // Cropped DeckWerk videos carry their sync metadata on the outer box.
@@ -29,12 +52,21 @@
     }
   });
   const play = video => { video.play().catch(() => { video.controls = true; }); };
-  const applyMotion = () => videos.forEach(video => {
-    video.controls = reduced.matches;
-    const group = groupStates.get(video);
-    if (reduced.matches || document.hidden || (group && !group.ready)) video.pause();
-    else play(video);
-  });
+  const applyMotion = () => {
+    const ready = assetsReady && !failed && !buffering.size && [...groupStates.values()].every(group => group.ready);
+    clearTimeout(bufferingTimer);
+    if (!failed) {
+      if (ready) report('ready');
+      // Avoid flashing the overlay during very brief seeks or loop boundaries.
+      else if (assetsReady) bufferingTimer = setTimeout(() => report('loading'), 200);
+      else report('loading');
+    }
+    videos.forEach(video => {
+      video.controls = reduced.matches;
+      if (!ready || !visible || reduced.matches || document.hidden) video.pause();
+      else if (video.paused) play(video);
+    });
+  };
   const waitForVideo = video => new Promise((resolve, reject) => {
     const cleanup = () => ['canplay', 'seeked', 'error'].forEach(event => video.removeEventListener(event, check));
     const check = () => {
@@ -53,6 +85,7 @@
       state.initializing = true;
       state.ready = false;
       group.forEach(video => video.pause());
+      applyMotion();
       try {
         // Ended media may not become playable again until it is rewound.
         group.forEach(video => { if (video.readyState >= 1 && video.currentTime !== 0) video.currentTime = 0; });
@@ -68,7 +101,7 @@
         applyMotion();
       } catch (error) {
         state.failed = true;
-        console.error(error.message);
+        fail(error);
         group.forEach(video => { video.pause(); video.controls = true; });
       } finally { state.initializing = false; }
     };
@@ -78,6 +111,7 @@
         if (state.initializing || state.failed) return;
         state.ready = false;
         group.forEach(item => item.pause());
+        applyMotion();
       });
       const resumeWhenReady = () => {
         if (state.initializing || state.failed || !group.every(item => item.readyState >= 3 && !item.seeking)) return;
@@ -96,6 +130,49 @@
     });
     restart();
   }
+  videos.forEach(video => {
+    video.addEventListener('waiting', () => { buffering.add(video); applyMotion(); });
+    const check = () => {
+      if (video.readyState >= 3 && !video.seeking) buffering.delete(video);
+      applyMotion();
+    };
+    video.addEventListener('canplay', check);
+    video.addEventListener('seeked', check);
+    video.addEventListener('error', () => fail(Error('A slide video could not load.')));
+  });
+  const waitForImage = image => new Promise((resolve, reject) => {
+    const cleanup = () => { image.removeEventListener('load', loaded); image.removeEventListener('error', broken); };
+    const broken = () => { cleanup(); reject(Error('A slide image could not load.')); };
+    const loaded = () => {
+      cleanup();
+      if (!image.naturalWidth) return broken();
+      (image.decode ? image.decode() : Promise.resolve()).then(resolve, reject);
+    };
+    if (image.complete) loaded();
+    else { image.addEventListener('load', loaded); image.addEventListener('error', broken); }
+  });
+  const start = () => {
+    if (started || !visible) return;
+    started = true;
+    const mobile = matchMedia('(max-width: 700px)').matches;
+    videos.forEach(video => {
+      const src = mobile ? video.dataset.srcMobile || video.dataset.srcDesktop : video.dataset.srcDesktop;
+      if (src) { video.preload = 'auto'; video.src = src; video.load(); }
+    });
+    Promise.all([
+      ...videos.map(waitForVideo),
+      ...[...slide.querySelectorAll('img')].map(waitForImage),
+      document.fonts?.ready || Promise.resolve()
+    ]).then(() => { assetsReady = true; applyMotion(); }, fail);
+  };
+  window.addEventListener('message', event => {
+    if (!managed || event.source !== window.parent || event.data?.source !== 'article-slide-viewer' || event.data.token !== token) return;
+    visible = event.data.visible === true;
+    start();
+    applyMotion();
+  });
+  if (managed) window.parent.postMessage({ source: 'article-slide-media', type: 'hello', token }, '*');
+  start();
   applyMotion();
   reduced.addEventListener('change', applyMotion);
   document.addEventListener('visibilitychange', applyMotion);

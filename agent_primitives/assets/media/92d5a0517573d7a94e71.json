@@ -1,0 +1,34 @@
+{
+  "source": "gpt_proxy_geom/assets/trex_tail_edits.61353ebc.webm",
+  "originalBytes": 6688233,
+  "recipe": {
+    "version": 2,
+    "codec": "libvpx-vp9",
+    "desktop": {
+      "edge": 1280,
+      "crf": 30
+    },
+    "mobile": {
+      "edge": 720,
+      "crf": 33
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "file": "92d5a0517573d7a94e71-desktop.webm",
+      "bytes": 2791652,
+      "width": 1280,
+      "height": 800,
+      "duration": 21.563,
+      "retainedOriginal": false
+    },
+    "mobile": {
+      "file": "92d5a0517573d7a94e71-mobile.webm",
+      "bytes": 1131706,
+      "width": 720,
+      "height": 450,
+      "duration": 21.563,
+      "retainedOriginal": false
+    }
+  }
+}

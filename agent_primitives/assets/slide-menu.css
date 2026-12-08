@@ -1,6 +1,21 @@
 .slide-frame[hidden] { display: none; }
 .slide-viewers { display: grid; gap: 16px; }
 .slide-viewers > .slide-frame { min-width: 0; }
+.slide-viewer { position: relative; min-width: 0; }
+.slide-viewer[hidden], .slide-loading[hidden] { display: none; }
+.slide-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  gap: 12px; background: var(--bg); color: var(--muted);
+  font: 14px/1.5 var(--ui-font);
+}
+.slide-spinner {
+  width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--muted);
+  border-radius: 50%; animation: slide-spin 1s linear infinite;
+}
+.slide-viewer[data-state="error"] .slide-spinner { display: none; }
+.slide-loading button[hidden] { display: none; }
+@keyframes slide-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .slide-spinner { animation: none; } }
 .slide-menu:not([hidden]) {
   display: flex;
   flex-wrap: wrap;

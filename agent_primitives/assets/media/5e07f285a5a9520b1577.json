@@ -1,0 +1,34 @@
+{
+  "source": "gpt_proxy_geom/assets/full_skull_skull_sliders.webm",
+  "originalBytes": 234577,
+  "recipe": {
+    "version": 2,
+    "codec": "libvpx-vp9",
+    "desktop": {
+      "edge": 1280,
+      "crf": 30
+    },
+    "mobile": {
+      "edge": 720,
+      "crf": 33
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "file": "5e07f285a5a9520b1577-desktop.webm",
+      "bytes": 178358,
+      "width": 1040,
+      "height": 528,
+      "duration": 26.001,
+      "retainedOriginal": false
+    },
+    "mobile": {
+      "file": "5e07f285a5a9520b1577-mobile.webm",
+      "bytes": 150174,
+      "width": 720,
+      "height": 364,
+      "duration": 26.001,
+      "retainedOriginal": false
+    }
+  }
+}

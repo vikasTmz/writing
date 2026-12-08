@@ -6,6 +6,8 @@
     "test:math": "node --test tests/math.test.cjs",
     "build": "node scripts/build.cjs",
     "test:video-sync": "node --test tests/video-sync.test.cjs",
+    "test:video-assets": "node --test tests/video-assets.test.cjs",
+    "test:slide-loading": "node tests/slide-loading.browser.cjs",
     "test:slide-menu": "node --test tests/slide-menu-*.test.cjs",
     "export:slide": "node scripts/export-slide.cjs",
     "watch": "node scripts/watch.cjs",

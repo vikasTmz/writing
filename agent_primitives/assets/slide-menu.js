@@ -15,18 +15,23 @@
       // Hidden examples never load or continue playing in the background.
       frame.title = button.dataset.slideTitle;
       frame.style.setProperty('--ratio', button.dataset.slideRatio);
-      frame.src = button.dataset.slideSrc;
+      if (window.articleSlides) window.articleSlides.setSource(frame, button.dataset.slideSrc);
+      else frame.src = button.dataset.slideSrc;
       frame.hidden = false;
       if (secondary) {
         const src = button.dataset.secondarySrc || null;
         if (src) {
           secondary.title = button.dataset.secondaryTitle;
           secondary.style.setProperty('--ratio', button.dataset.secondaryRatio);
-          if (src !== secondarySrc) secondary.src = src;
+          if (src !== secondarySrc) {
+            if (window.articleSlides) window.articleSlides.setSource(secondary, src);
+            else secondary.src = src;
+          }
           secondary.hidden = false;
         } else {
           // Hiding alone leaves media playing. Unload a removed pairing.
-          if (secondarySrc) secondary.src = 'about:blank';
+          if (window.articleSlides) window.articleSlides.unload(secondary);
+          else if (secondarySrc) secondary.src = 'about:blank';
           secondary.hidden = true;
         }
         secondarySrc = src;

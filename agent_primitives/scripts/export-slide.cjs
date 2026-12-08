@@ -5,6 +5,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { slideMenus, standaloneSlides, canvas } = require('./slide-menus.cjs');
 const { markMonochromeImages } = require('./slide-theme.cjs');
+const { optimizeVideos } = require('./video-assets.cjs');
 
 const root = path.resolve(__dirname, '..');
 const staged = [];
@@ -51,6 +52,7 @@ try {
     }
     canvas(html);
     html = markMonochromeImages(html, menu.deck);
+    html = optimizeVideos(html, menu.deck, root);
     if (slide.syncVideos) html = html.replace(/<section\b(?=[^>]*\bdata-slide-id=)/i, '<section data-sync-videos="true"');
     const output = path.join(root, slide.src);
     const base = urlPath(path.relative(path.dirname(output), menu.deck)) + '/';

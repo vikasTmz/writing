@@ -1,0 +1,34 @@
+{
+  "source": "gpt_proxy_geom/assets/front-wireframe-damage.a2bf9748.webm",
+  "originalBytes": 3785048,
+  "recipe": {
+    "version": 2,
+    "codec": "libvpx-vp9",
+    "desktop": {
+      "edge": 1280,
+      "crf": 30
+    },
+    "mobile": {
+      "edge": 720,
+      "crf": 33
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "file": "ea1e8e287e68d1646bc1-desktop.webm",
+      "bytes": 977251,
+      "width": 1280,
+      "height": 800,
+      "duration": 6,
+      "retainedOriginal": false
+    },
+    "mobile": {
+      "file": "ea1e8e287e68d1646bc1-mobile.webm",
+      "bytes": 301647,
+      "width": 720,
+      "height": 450,
+      "duration": 6,
+      "retainedOriginal": false
+    }
+  }
+}

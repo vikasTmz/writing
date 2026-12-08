@@ -1,0 +1,34 @@
+{
+  "source": "gpt_proxy_geom/assets/tail_edit_sliders.e96252e2.webm",
+  "originalBytes": 129403,
+  "recipe": {
+    "version": 2,
+    "codec": "libvpx-vp9",
+    "desktop": {
+      "edge": 1280,
+      "crf": 30
+    },
+    "mobile": {
+      "edge": 720,
+      "crf": 33
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "file": "1610e2f54d4a7e42c822-desktop.webm",
+      "bytes": 100059,
+      "width": 840,
+      "height": 520,
+      "duration": 21.563,
+      "retainedOriginal": false
+    },
+    "mobile": {
+      "file": "1610e2f54d4a7e42c822-mobile.webm",
+      "bytes": 106614,
+      "width": 720,
+      "height": 444,
+      "duration": 21.563,
+      "retainedOriginal": false
+    }
+  }
+}
