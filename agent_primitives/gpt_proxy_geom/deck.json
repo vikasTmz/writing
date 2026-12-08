@@ -7315,7 +7315,7 @@
           "id": "agf-a-heading",
           "x": 38,
           "y": 15,
-          "w": 1500,
+          "w": 443,
           "h": 48,
           "rot": 0,
           "z": 2,
@@ -7546,7 +7546,7 @@
           "id": "agf-b-heading",
           "x": 38,
           "y": 252,
-          "w": 1500,
+          "w": 672,
           "h": 48,
           "rot": 0,
           "z": 12,
@@ -8525,6 +8525,60 @@
           "type": "text",
           "html": "Estimate $y$",
           "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "text-agm4u1ln",
+          "x": 1439,
+          "y": 15,
+          "w": 396,
+          "h": 48,
+          "rot": 0,
+          "z": 2,
+          "opacity": 1,
+          "class": [
+            "role-heading"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "500",
+            "color": "#faf9f5",
+            "font-size": "34px"
+          },
+          "morphId": null,
+          "lineageId": "agf-a-heading",
+          "type": "text",
+          "html": "<p><span style=\"font-size: 25px;\"><span style=\"color: rgb(188, 186, 181);\">e.g., VGGT, Tripo, Trellis</span></span><br></p>",
+          "align": "left",
+          "valign": "top"
+        },
+        {
+          "id": "text-dl59qcuh",
+          "x": 1448,
+          "y": 245,
+          "w": 391,
+          "h": 48,
+          "rot": 0,
+          "z": 2,
+          "opacity": 1,
+          "class": [
+            "role-heading"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "500",
+            "color": "#faf9f5",
+            "font-size": "34px"
+          },
+          "morphId": null,
+          "lineageId": "agf-a-heading",
+          "type": "text",
+          "html": "<p><span style=\"font-size: 25px;\"><span style=\"color: rgb(188, 186, 181);\">e.g., NeRFs, GSplats</span></span><br></p>",
+          "align": "left",
           "valign": "top"
         }
       ],
