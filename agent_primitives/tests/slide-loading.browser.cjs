@@ -93,5 +93,46 @@ async function open(browser, options = {}) {
     assert.deepEqual(mobile.errors, []);
     await mobile.close();
     console.log('PASS mobile profile, layout, reduced motion');
+
+    const themed = await open(browser, { colorScheme: 'light' });
+    // Exercise mixed policies without changing the author's layout.json.
+    await themed.evaluate(() => {
+      const tail = document.querySelector('[data-slide-id="t-rex-tail"]');
+      tail.dataset.slideTheme = 'dark';
+      window.articleSlideTheme.setTheme(document.querySelector('#slide-frame-geometry-slide'), 'dark');
+      const head = document.querySelector('[data-slide-id="t-rex-head"]');
+      head.dataset.slideTheme = 'light';
+      head.dataset.secondarySrc = tail.dataset.secondarySrc;
+      head.dataset.secondaryTheme = 'dark';
+      window.articleSlideTheme.setTheme(document.querySelector('iframe[data-slide-src]'), 'light');
+    });
+    await themed.locator(primary).scrollIntoViewIfNeeded();
+    const darkFrame = await settle(themed);
+    await darkFrame.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+    assert.equal(await themed.locator('html').getAttribute('data-theme'), 'light');
+    assert.equal(await state(themed).getAttribute('data-slide-theme'), 'dark');
+    const lowerSelector = '#slide-frame-geometry-slide-secondary';
+    await themed.locator(lowerSelector).scrollIntoViewIfNeeded();
+    const lowerFrame = await settle(themed, lowerSelector);
+    await lowerFrame.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+    const lowerSrc = await themed.locator(lowerSelector).getAttribute('src');
+    await themed.locator('.theme-toggle').evaluate(button => button.click());
+    await lowerFrame.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+    assert.equal(await darkFrame.locator('html').getAttribute('data-theme'), 'dark');
+    await themed.locator('[data-slide-id="t-rex-head"]').click();
+    const lightFrame = await settle(themed);
+    await lightFrame.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+    assert.equal(await themed.locator(lowerSelector).getAttribute('src'), lowerSrc, 'A shared lower slide changes theme without reloading');
+    await themed.locator('.theme-toggle').evaluate(button => button.click());
+    await themed.waitForTimeout(100);
+    assert.equal(await lowerFrame.locator('html').getAttribute('data-theme'), 'dark');
+    assert.equal(await lightFrame.locator('html').getAttribute('data-theme'), 'light');
+    await themed.locator('iframe[data-slide-src]').scrollIntoViewIfNeeded();
+    const standalone = await settle(themed, 'iframe[data-slide-src]');
+    await themed.locator('.theme-toggle').evaluate(button => button.click());
+    await standalone.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+    assert.deepEqual(themed.errors, []);
+    await themed.close();
+    console.log('PASS fixed/following themes, paired overrides, shared viewer reuse, standalone figures');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

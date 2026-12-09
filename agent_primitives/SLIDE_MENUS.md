@@ -53,8 +53,43 @@ if you later rename its label.
 
 ## Automatic light and dark themes
 
-Both viewers follow the website theme toggle, including slides loaded after a
-menu change. The export adds `slides/theme.js`, which maps neutral backgrounds,
+The website is currently dark-only: its top-level settings are `"theme": "dark"`
+and `"themeToggle": false`. This hides the toggle and ignores saved browser or
+system theme preferences. To restore switching, set `"themeToggle": true`
+(optionally restore `"theme": "system"`) and run `npm run build`.
+
+Each standalone slide or menu item can set `"theme"` to:
+
+- `"website"`: follow the website toggle (default).
+- `"dark"`: always display in dark mode, including on a light page.
+- `"light"`: always display in light mode.
+
+For example, keep a video slide dark while allowing its lower diagram to adapt:
+
+```json
+{
+  "label": "T-Rex tail",
+  "slide": 1,
+  "theme": "dark",
+  "secondarySlide": 2,
+  "secondaryTheme": "website"
+}
+```
+
+`secondaryTheme` controls the lower viewer independently; if omitted, it uses
+the menu item's theme. You can also put `theme` on the `slide-menu` embed to
+set the default for all its items. An individual item's theme overrides that
+default. For a standalone `type: "slide"` embed, put `theme` next to `slide`.
+The page-level `theme` retains its existing `system`/`light`/`dark` behavior.
+
+After editing these settings, run **`npm run build`** and refresh. There is no
+need to export slides or encode videos again. The loading overlay uses the
+selected slide theme too. Theme changes do not restart playback or reload a
+shared lower slide. These settings apply when embedded in the website;
+opening an exported slide HTML file directly uses its normal theme behavior.
+
+By default, both viewers follow the website theme toggle, including slides
+loaded after a menu change. The export adds `slides/theme.js`, which maps neutral backgrounds,
 text, borders, and vector lines to the page palette. Colored text is adjusted
 for contrast while retaining its hue. Confirmed monochrome SVG logos are also
 adapted. Rendered illustrations, multicolor artwork, and videos keep their colors;

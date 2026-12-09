@@ -1,0 +1,2 @@
+- Imagine you went back to the past (90s or 80s) with the pytorch toolkit, a modern camera, etc. what kind of primitves would one come up with?
+- 

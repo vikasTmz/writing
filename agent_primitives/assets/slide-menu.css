@@ -2,6 +2,14 @@
 .slide-viewers { display: grid; gap: 16px; }
 .slide-viewers > .slide-frame { min-width: 0; }
 .slide-viewer { position: relative; min-width: 0; }
+.slide-viewer[data-slide-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191a1b; --text: #e8e6e1; --muted: #aaa8a2; --line: #3a3b3b; --code: #262829;
+}
+.slide-viewer[data-slide-theme="light"] {
+  color-scheme: light;
+  --bg: #faf9f6; --text: #252523; --muted: #77756f; --line: #dddbd5; --code: #eeece6;
+}
 .slide-viewer[hidden], .slide-loading[hidden] { display: none; }
 .slide-loading {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;

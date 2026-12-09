@@ -15,6 +15,7 @@
       // Hidden examples never load or continue playing in the background.
       frame.title = button.dataset.slideTitle;
       frame.style.setProperty('--ratio', button.dataset.slideRatio);
+      window.articleSlideTheme?.setTheme(frame, button.dataset.slideTheme);
       if (window.articleSlides) window.articleSlides.setSource(frame, button.dataset.slideSrc);
       else frame.src = button.dataset.slideSrc;
       frame.hidden = false;
@@ -23,6 +24,7 @@
         if (src) {
           secondary.title = button.dataset.secondaryTitle;
           secondary.style.setProperty('--ratio', button.dataset.secondaryRatio);
+          window.articleSlideTheme?.setTheme(secondary, button.dataset.secondaryTheme);
           if (src !== secondarySrc) {
             if (window.articleSlides) window.articleSlides.setSource(secondary, src);
             else secondary.src = src;

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { slideMenus, renderMenu } = require('../scripts/slide-menus.cjs');
+const { slideMenus, renderMenu, slideTheme } = require('../scripts/slide-menus.cjs');
 const escape = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'slide-menu-'));
@@ -24,6 +24,29 @@ test('shared lower slides export once and get independent canvas dimensions and 
   assert.match(html,/id="viewer-secondary"[^>]*hidden/);
   assert.match(html,/<noscript>[\s\S]*examples-2-secondary.html/);
   assert.doesNotMatch(html,/<iframe id="[^"]+"[^>]*\ssrc=/);
+});
+
+test('themes inherit predictably, allow per-viewer overrides, and reject invalid settings', t => {
+  const { root, parse } = fixture(t);
+  assert.equal(slideTheme(undefined), 'website');
+  for (const value of [null, false, 'system', 'Dark', 'original']) assert.throws(() => slideTheme(value), /website, dark, or light/);
+  const menu = slideMenus({ embeds: { examples: { type: 'slide-menu', title: 'Examples', deck: 'deck', theme: 'dark', slides: [
+    { label: 'Tail', slide: 1, secondarySlide: 2 },
+    { label: 'Head', slide: 3, theme: 'light', secondarySlide: 2, secondaryTheme: 'website' }
+  ] } } }, root)[0];
+  assert.equal(menu.slides[0].theme, 'dark');
+  assert.equal(menu.slides[0].secondary.theme, 'dark');
+  assert.equal(menu.slides[1].theme, 'light');
+  assert.equal(menu.slides[1].secondary.theme, 'website');
+  assert.equal(menu.exports.length, 3, 'A shared slide can have different themes without duplicate exports');
+  fs.mkdirSync(path.join(root, 'slides'));
+  for (const slide of menu.exports) fs.writeFileSync(path.join(root, slide.src), '<section data-canvas="1920x1080"></section>');
+  const html = renderMenu(menu, root, escape, 'viewer');
+  assert.match(html, /data-slide-theme="dark" data-secondary-src=[^>]+data-secondary-theme="dark"/);
+  assert.match(html, /data-slide-theme="light" data-secondary-src=[^>]+data-secondary-theme="website"/);
+  assert.throws(() => parse([{ label: 'Tail', slide: 1, theme: false }]), /theme must/);
+  assert.throws(() => parse([{ label: 'Tail', slide: 1, secondaryTheme: 'dark' }]), /requires secondarySlide/);
+  assert.throws(() => parse([{ label: 'Tail', slide: 1, secondarySlide: 2, secondaryTheme: 'system' }]), /secondaryTheme must/);
 });
 test('single-slide configurations stay valid and repeated primary slides can have different pairs', t => {
   const {parse} = fixture(t);

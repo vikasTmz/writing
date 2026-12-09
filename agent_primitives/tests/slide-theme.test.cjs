@@ -38,7 +38,8 @@ test('only confirmed monochrome SVG artwork is marked for adaptation', () => {
 
 function bridge() {
   const events = {}, listeners = {}, messages = [], otherMessages = [];
-  const frames = [{ contentWindow: { postMessage: message => messages.push(message) } }];
+  const viewer = { dataset: {} };
+  const frames = [{ dataset: {}, closest: () => viewer, contentWindow: { postMessage: message => messages.push(message) } }];
   const button = { setAttribute() {}, addEventListener: (name, fn) => { listeners[name] = fn; } };
   const root = { dataset: { defaultTheme: 'light' } };
   const document = { documentElement: root, querySelectorAll: () => frames, querySelector: () => button, addEventListener: (name, fn) => { events['doc:' + name] = fn; } };
@@ -46,7 +47,7 @@ function bridge() {
     localStorage: { getItem() {}, setItem() {} }, matchMedia: () => ({ matches: false, addEventListener() {} }),
     getComputedStyle: () => ({ getPropertyValue: () => '' }) };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../assets/theme.js'), 'utf8'), context);
-  return { events, listeners, messages, frames, otherMessages, root };
+  return { events, listeners, messages, frames, otherMessages, root, api: context.window.articleSlideTheme, viewer };
 }
 test('the page sends current themes on load, toggle, and requests from known viewers only', () => {
   const env = bridge();
@@ -61,4 +62,24 @@ test('the page sends current themes on load, toggle, and requests from known vie
   assert.equal(env.messages.at(-1).theme, 'dark');
   env.events['doc:load']({ target: { matches: () => true, contentWindow: env.frames[0].contentWindow } });
   assert.equal(env.messages.length, before + 2);
+});
+
+test('fixed viewer themes ignore page toggles and never receive the opposite page palette', () => {
+  const env = bridge();
+  env.events['doc:DOMContentLoaded']();
+  env.api.setTheme(env.frames[0], 'dark');
+  assert.equal(env.root.dataset.theme, 'light');
+  assert.equal(env.messages.at(-1).theme, 'dark');
+  assert.equal(Object.keys(env.messages.at(-1).palette).length, 0);
+  assert.equal(env.viewer.dataset.slideTheme, 'dark');
+  env.listeners.click();
+  env.listeners.click();
+  assert.equal(env.messages.at(-1).theme, 'dark');
+  env.api.setTheme(env.frames[0], 'light');
+  env.listeners.click();
+  assert.equal(env.root.dataset.theme, 'dark');
+  assert.equal(env.messages.at(-1).theme, 'light');
+  env.api.setTheme(env.frames[0], 'website');
+  assert.equal(env.messages.at(-1).theme, 'dark');
+  assert.equal(env.viewer.dataset.slideTheme, 'website');
 });

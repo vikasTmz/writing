@@ -45,6 +45,7 @@
     if (viewers.has(frame)) return viewers.get(frame);
     const box = document.createElement('div');
     box.className = 'slide-viewer';
+    box.dataset.slideTheme = frame.dataset.slideTheme || 'website';
     frame.before(box);
     box.append(frame);
     const overlay = document.createElement('div');
