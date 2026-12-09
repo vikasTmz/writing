@@ -21,15 +21,50 @@
     }
   ],
   "embeds": {
+    "test-time-optimization": {
+      "type": "slide",
+      "title": "Test-time optimization",
+      "deck": "gpt_proxy_geom",
+      "slide": 16,
+      "theme": "website",
+      "src": "slides/test-time-optimization.html",
+      "maxWidth": 800,
+      "crop": {
+        "x": 20,
+        "y": 390,
+        "width": 1840,
+        "height": 260
+      }
+    },
+    "feed-forward": {
+      "type": "slide",
+      "title": "Feed-forward prediction",
+      "deck": "gpt_proxy_geom",
+      "slide": 17,
+      "theme": "website",
+      "src": "slides/feed-forward.html",
+      "maxWidth": 800,
+      "crop": {
+        "x": 20,
+        "y": 350,
+        "width": 1840,
+        "height": 240
+      }
+    },
     "agentic-graphics": {
       "type": "slide",
       "title": "Synthesizing editable scene programs",
       "deck": "gpt_proxy_geom",
-      "slide": 16,
+      "slide": 18,
       "theme": "website",
       "src": "slides/agentic-graphics.html",
-      "width": 900,
-      "height": 400
+      "maxWidth": 800,
+      "crop": {
+        "x": 20,
+        "y": 300,
+        "width": 1840,
+        "height": 570
+      }
     },
     "geometry-slide": {
       "type": "slide-menu",

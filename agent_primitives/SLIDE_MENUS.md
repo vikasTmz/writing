@@ -2,17 +2,42 @@
 
 ## Standalone figures
 
-The formulation section embeds the slide selected in `layout.json` with
-`{{embed:agentic-graphics}}`. Its `layout.json` entry uses `type: "slide"`,
-`deck`, `slide`, `src`, `width`, and `height`. It displays without menu buttons
-and follows the website's light/dark theme.
+The formulation diagram now uses three individual embeds: `test-time-optimization`
+(slide 16), `feed-forward` (slide 17), and `agentic-graphics` (slide 18).
+Place ordinary Markdown paragraphs between their `{{embed:...}}` lines in
+`sections/02-formulation.md`.
 
-`npm run export:slide` refreshes this figure along with the menu slides. To
-refresh only the figure and rebuild the page, use:
+### Cropping a standalone slide
 
-```sh
-npm run export:slide -- --embed agentic-graphics
+To resize an embed on the page, set `"maxWidth": 820` on its entry in
+`layout.json` (alongside `src` and `crop`, not inside `crop`). This sets the
+maximum displayed width in CSS pixels, centers the figure, and shrinks it to
+fit narrower screens. Its height scales proportionally. For a smaller diagram,
+try `700` or `600`; remove `maxWidth` to use the full article canvas width.
+Run `npm run build` after changing it. The three diagrams currently use `820`.
+
+Each `type: "slide"` entry supports an optional crop rectangle in `layout.json`:
+
+```json
+"crop": { "x": 20, "y": 390, "width": 1840, "height": 260 }
 ```
+
+Coordinates are **pixels on the original DeckWerk canvas**, currently 1920 × 1080.
+`x` and `y` locate the crop's top-left corner; `width` and `height` specify how
+much of the canvas to display. Increase `y` to cut more from the top, or increase
+`height` to include more below. Keep the rectangle inside the original canvas.
+The viewer scales this region proportionally to the article width, without
+stretching it. The DeckWerk slides and their shared canvas stay unchanged.
+
+Run **`npm run build`** after changing a crop or adding text between figures.
+Crop edits do not require another DeckWerk export. Remove `crop` to show the
+whole slide. Without explicit `width`/`height`, the full exported canvas supplies
+the aspect ratio; when `crop` is present, its dimensions take precedence.
+Cropping currently applies to standalone slide embeds, not menu items.
+
+After editing the diagram in DeckWerk, run `npm run export:slide` to refresh all
+configured slides, or use `-- --embed test-time-optimization`,
+`-- --embed feed-forward`, or `-- --embed agentic-graphics` for just one panel.
 
 ## Menu configuration
 

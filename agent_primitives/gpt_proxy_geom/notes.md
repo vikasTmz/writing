@@ -152,3 +152,29 @@ Panel (c): the coding agent searches over the executable scene program Gamma. C 
 The blue accent identifies the agent and program search. Gold identifies optimized parameters in the fixed-representation baseline. Teal identifies desired edits, editable output, and evaluation feedback. These meanings are always accompanied by text.
 Sources: sections/01-introduction.md and sections/02-formulation.md of this blog, as read December 6, 2026. Cho et al., Agentic Geometric Perception, Figure 2 and related work: https://arxiv.org/pdf/2612.06322 . The paper searches over inference procedures; this adaptation focuses on synthesizing scene representations and edit controls.
 All text, formulas, boxes and connectors are native DeckWerk objects. No web component or flattened figure image.
+
+---
+
+## 17 · Agentic graphics: program synthesis copy
+<!-- slide: slide-clu3e9e8 -->
+
+Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.
+Panel (a): a feed-forward model with trained weights phi predicts a scene in its prescribed output family.
+Panel (b): theta is optimized under a fixed scene representation B and prescribed objective L. G denotes the target observations. This is a fixed-representation baseline, not a claim that every optimization method has immutable topology or structure.
+Panel (c): the coding agent searches over the executable scene program Gamma. C executes it to yield B_Gamma. Views I_Gamma = R(B_Gamma), execution diagnostics, and edit checks inform revisions. Desired edits condition construction of the representation. The program and the editable scene are deliverables. Numerical fitting can occur within this agentic process. The diagram is conceptual and does not claim that any particular automated edit metric or loss is implemented.
+The blue accent identifies the agent and program search. Gold identifies optimized parameters in the fixed-representation baseline. Teal identifies desired edits, editable output, and evaluation feedback. These meanings are always accompanied by text.
+Sources: sections/01-introduction.md and sections/02-formulation.md of this blog, as read December 6, 2026. Cho et al., Agentic Geometric Perception, Figure 2 and related work: https://arxiv.org/pdf/2612.06322 . The paper searches over inference procedures; this adaptation focuses on synthesizing scene representations and edit controls.
+All text, formulas, boxes and connectors are native DeckWerk objects. No web component or flattened figure image.
+
+---
+
+## 18 · Agentic graphics: program synthesis copy copy
+<!-- slide: slide-pyp6m8t8 -->
+
+Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.
+Panel (a): a feed-forward model with trained weights phi predicts a scene in its prescribed output family.
+Panel (b): theta is optimized under a fixed scene representation B and prescribed objective L. G denotes the target observations. This is a fixed-representation baseline, not a claim that every optimization method has immutable topology or structure.
+Panel (c): the coding agent searches over the executable scene program Gamma. C executes it to yield B_Gamma. Views I_Gamma = R(B_Gamma), execution diagnostics, and edit checks inform revisions. Desired edits condition construction of the representation. The program and the editable scene are deliverables. Numerical fitting can occur within this agentic process. The diagram is conceptual and does not claim that any particular automated edit metric or loss is implemented.
+The blue accent identifies the agent and program search. Gold identifies optimized parameters in the fixed-representation baseline. Teal identifies desired edits, editable output, and evaluation feedback. These meanings are always accompanied by text.
+Sources: sections/01-introduction.md and sections/02-formulation.md of this blog, as read December 6, 2026. Cho et al., Agentic Geometric Perception, Figure 2 and related work: https://arxiv.org/pdf/2612.06322 . The paper searches over inference procedures; this adaptation focuses on synthesizing scene representations and edit controls.
+All text, formulas, boxes and connectors are native DeckWerk objects. No web component or flattened figure image.

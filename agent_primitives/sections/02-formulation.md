@@ -1,5 +1,18 @@
 # 1. Agentic Graphics
 
+A central challenge in visual computing is recovering a scene’s geometry, appearance, and motion from images or videos, a.k.a. inverse graphics.
+
+One approach is to optimize a scene representation for each input. Its parameters are adjusted so that rendered views agree with observed images or satisfy a specified objective. Examples include Neural Radiance Fields [@nerf] and GaussianSplats [@gaussian_splatting][@shramko2026spaghetti]. Related methods, such as DreamFusion [@dreamfusion][@wang2022scorejacobianchaininglifting], use learned image priors to guide optimization from a text prompt. These objectives can be difficult to optimize, with convergence sensitive to initialization, numerical conditioning, and the choice of optimizer.
+
+
+{{embed:test-time-optimization}}
+
+Another approach is to train a feed-forward neural network to estimate these parameters. This can be solved through discriminative approaches like VGGT [@vggt], DUSt3R[@dust3r_cvpr24] or generative models like Trellis [@trellis], TripoSG [@triposg].
+
+{{embed:feed-forward}}
+
+Recent advances in language, vision-language, and coding models suggest another approach: generating an executable graphics program tailored to the input and the desired edits. The agent can choose representations, fit their parameters using available tools, and revise the program after inspecting rendered results and testing its controls.
+
 {{embed:agentic-graphics}}
 
 </br>

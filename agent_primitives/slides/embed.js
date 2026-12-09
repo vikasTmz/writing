@@ -2,11 +2,19 @@
 (() => {
   const slide = document.querySelector('section.slide');
   const [width, height] = slide.dataset.canvas.split('x').map(Number);
+  const params = new URL(window.location.href).searchParams;
+  const requested = params.get('crop')?.split(',').map(Number);
+  let viewport = [0, 0, width, height];
+  if (requested?.length === 4 && requested.every(Number.isFinite)) {
+    const [x, y, w, h] = requested;
+    if (x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= width && y + h <= height) viewport = requested;
+  }
+  const [cropX, cropY, cropWidth, cropHeight] = viewport;
   const resize = () => {
-    const scale = Math.min(innerWidth / width, innerHeight / height);
+    const scale = Math.min(innerWidth / cropWidth, innerHeight / cropHeight);
     slide.style.transform = `scale(${scale})`;
-    slide.style.left = `${(innerWidth - width * scale) / 2}px`;
-    slide.style.top = `${(innerHeight - height * scale) / 2}px`;
+    slide.style.left = `${(innerWidth - cropWidth * scale) / 2 - cropX * scale}px`;
+    slide.style.top = `${(innerHeight - cropHeight * scale) / 2 - cropY * scale}px`;
   };
   new ResizeObserver(resize).observe(document.documentElement);
   resize();
@@ -15,7 +23,7 @@
   const groups = new Map();
   const groupStates = new Map();
   const syncAll = slide.dataset.syncVideos === 'true';
-  const token = new URL(window.location.href).searchParams.get('__viewer');
+  const token = params.get('__viewer');
   const managed = Boolean(token && window.parent !== window);
   let visible = !managed;
   let started = false;

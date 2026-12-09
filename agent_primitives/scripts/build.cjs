@@ -4,6 +4,7 @@ const path = require('node:path');
 const { Marked } = require('../assets/vendor/marked.cjs');
 const renderMath = require('./math.cjs');
 const { slideMenus, renderMenu, slideTheme } = require('./slide-menus.cjs');
+const { slideViewport } = require('./slide-viewport.cjs');
 const root = path.resolve(__dirname, '..');
 const escape = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const local = (file) => {
@@ -55,6 +56,8 @@ try {
       if (!embed) throw Error(`Unknown embed: ${token.key}`);
       if (embed.type !== 'slide-menu') local(embed.src);
       if (!embed.title) throw Error(`Embed ${token.key} needs an accessible title.`);
+      if (embed.maxWidth !== undefined && (!Number.isFinite(embed.maxWidth) || embed.maxWidth <= 0)) throw Error(`Embed ${token.key}: maxWidth must be a positive number of pixels.`);
+      const sizing = embed.maxWidth === undefined ? '' : ` style="max-width:${embed.maxWidth}px;margin-left:auto;margin-right:auto"`;
       const caption = embed.caption ? `<figcaption>${escape(embed.caption)}</figcaption>` : '';
       let content;
       if (embed.type === 'slide-menu') {
@@ -64,13 +67,13 @@ try {
         ids.add(`${frameId}-secondary`);
         content = renderMenu(menus.get(token.key), root, escape, frameId);
       } else if (embed.type === 'slide') {
-        if (!(embed.width > 0 && embed.height > 0)) throw Error(`Embed ${token.key} needs width and height.`);
-        const attributes = `class="slide-frame" title="${escape(embed.title)}" data-slide-theme="${slideTheme(embed.theme, `Slide ${token.key}: theme`)}" style="--ratio:${Number(embed.width)}/${Number(embed.height)}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen`;
-        content = `<iframe ${attributes} data-slide-src="${escape(embed.src)}" hidden></iframe><noscript><iframe ${attributes} src="${escape(embed.src)}"></iframe></noscript>`;
+        const viewport = slideViewport(embed, root);
+        const attributes = `class="slide-frame" title="${escape(embed.title)}" data-slide-theme="${slideTheme(embed.theme, `Slide ${token.key}: theme`)}" style="--ratio:${viewport.width}/${viewport.height}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen`;
+        content = `<iframe ${attributes} data-slide-src="${escape(viewport.src)}" hidden></iframe><noscript><iframe ${attributes} src="${escape(viewport.src)}"></iframe></noscript>`;
       } else if (embed.type === 'image') content = `<img src="${escape(embed.src)}" alt="${escape(embed.title)}" loading="lazy">`;
       else if (embed.type === 'video') content = `<video src="${escape(embed.src)}" aria-label="${escape(embed.title)}" controls playsinline preload="metadata"></video>`;
       else throw Error(`Unsupported embed type: ${embed.type}`);
-      return `<figure class="media">${content}${caption}</figure>\n`;
+      return `<figure class="media"${sizing}>${content}${caption}</figure>\n`;
     }
   }], renderer: {
     heading({ tokens, depth, text }) {
