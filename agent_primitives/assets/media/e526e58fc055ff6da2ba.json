@@ -1,0 +1,34 @@
+{
+  "source": "gpt_proxy_geom/assets/elephant_hero/elephant_all15_eevee.webm",
+  "originalBytes": 1715252,
+  "recipe": {
+    "version": 2,
+    "codec": "libvpx-vp9",
+    "desktop": {
+      "edge": 1280,
+      "crf": 30
+    },
+    "mobile": {
+      "edge": 720,
+      "crf": 33
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "file": "e526e58fc055ff6da2ba-desktop.webm",
+      "bytes": 1494060,
+      "width": 864,
+      "height": 736,
+      "duration": 20,
+      "retainedOriginal": false
+    },
+    "mobile": {
+      "file": "e526e58fc055ff6da2ba-mobile.webm",
+      "bytes": 1011227,
+      "width": 720,
+      "height": 612,
+      "duration": 20,
+      "retainedOriginal": false
+    }
+  }
+}

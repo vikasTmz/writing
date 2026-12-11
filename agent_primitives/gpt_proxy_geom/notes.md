@@ -1,9 +1,48 @@
-## Slide 1
+## 1 · Agentic graphics: program synthesis
+<!-- slide: slide-263 -->
+
+Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.
+Panel (a): a feed-forward model with trained weights phi predicts a scene in its prescribed output family.
+Panel (b): theta is optimized under a fixed scene representation B and prescribed objective L. G denotes the target observations. This is a fixed-representation baseline, not a claim that every optimization method has immutable topology or structure.
+Panel (c): the coding agent searches over the executable scene program Gamma. C executes it to yield B_Gamma. Views I_Gamma = R(B_Gamma), execution diagnostics, and edit checks inform revisions. Desired edits condition construction of the representation. The program and the editable scene are deliverables. Numerical fitting can occur within this agentic process. The diagram is conceptual and does not claim that any particular automated edit metric or loss is implemented.
+The blue accent identifies the agent and program search. Gold identifies optimized parameters in the fixed-representation baseline. Teal identifies desired edits, editable output, and evaluation feedback. These meanings are always accompanied by text.
+Sources: sections/01-introduction.md and sections/02-formulation.md of this blog, as read December 6, 2026. Cho et al., Agentic Geometric Perception, Figure 2 and related work: https://arxiv.org/pdf/2612.06322 . The paper searches over inference procedures; this adaptation focuses on synthesizing scene representations and edit controls.
+All text, formulas, boxes and connectors are native DeckWerk objects. No web component or flattened figure image.
+
+---
+
+## 2 · Agentic graphics: program synthesis copy
+<!-- slide: slide-clu3e9e8 -->
+
+Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.
+Panel (a): a feed-forward model with trained weights phi predicts a scene in its prescribed output family.
+Panel (b): theta is optimized under a fixed scene representation B and prescribed objective L. G denotes the target observations. This is a fixed-representation baseline, not a claim that every optimization method has immutable topology or structure.
+Panel (c): the coding agent searches over the executable scene program Gamma. C executes it to yield B_Gamma. Views I_Gamma = R(B_Gamma), execution diagnostics, and edit checks inform revisions. Desired edits condition construction of the representation. The program and the editable scene are deliverables. Numerical fitting can occur within this agentic process. The diagram is conceptual and does not claim that any particular automated edit metric or loss is implemented.
+The blue accent identifies the agent and program search. Gold identifies optimized parameters in the fixed-representation baseline. Teal identifies desired edits, editable output, and evaluation feedback. These meanings are always accompanied by text.
+Sources: sections/01-introduction.md and sections/02-formulation.md of this blog, as read December 6, 2026. Cho et al., Agentic Geometric Perception, Figure 2 and related work: https://arxiv.org/pdf/2612.06322 . The paper searches over inference procedures; this adaptation focuses on synthesizing scene representations and edit controls.
+All text, formulas, boxes and connectors are native DeckWerk objects. No web component or flattened figure image.
+
+---
+
+## 3 · Agentic graphics: program synthesis copy copy
+<!-- slide: slide-pyp6m8t8 -->
+
+Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.
+Panel (a): a feed-forward model with trained weights phi predicts a scene in its prescribed output family.
+Panel (b): theta is optimized under a fixed scene representation B and prescribed objective L. G denotes the target observations. This is a fixed-representation baseline, not a claim that every optimization method has immutable topology or structure.
+Panel (c): the coding agent searches over the executable scene program Gamma. C executes it to yield B_Gamma. Views I_Gamma = R(B_Gamma), execution diagnostics, and edit checks inform revisions. Desired edits condition construction of the representation. The program and the editable scene are deliverables. Numerical fitting can occur within this agentic process. The diagram is conceptual and does not claim that any particular automated edit metric or loss is implemented.
+The blue accent identifies the agent and program search. Gold identifies optimized parameters in the fixed-representation baseline. Teal identifies desired edits, editable output, and evaluation feedback. These meanings are always accompanied by text.
+Sources: sections/01-introduction.md and sections/02-formulation.md of this blog, as read December 6, 2026. Cho et al., Agentic Geometric Perception, Figure 2 and related work: https://arxiv.org/pdf/2612.06322 . The paper searches over inference procedures; this adaptation focuses on synthesizing scene representations and edit controls.
+All text, formulas, boxes and connectors are native DeckWerk objects. No web component or flattened figure image.
+
+---
+
+## Slide 4
 <!-- slide: slide-8qx4ipie -->
 
 ---
 
-## Slide 2
+## Slide 5
 <!-- slide: slide-a3dkyzrz -->
 
 Layout revision: preserves template slide 12's reference column at left and right-hand construction sequence, with four independent primitive blocks. No shared equation crosses primitive boundaries. Read (a) tube and (b) bone components in the lower row, (c) vertebral assembly at upper right, and (d) full tail at upper left. Source wireframe is rolled 65 degrees in the slide solely to use the reference column; its aspect ratio and source geometry are unchanged. All images, text, equations and arrows remain separately editable.
@@ -19,14 +58,14 @@ Sources: tail_proxy/scripts/fit_tail.py; tail_proxy/scripts/build_scene.py; tail
 
 ---
 
-## Slide 3
+## Slide 6
 <!-- slide: slide-104 -->
 
 One combined full-skull edit video. The mandible and upper-skull control sequences run concurrently. Five mandible stages and six upper-skull stages each move rest to minimum to maximum to rest over four seconds. The mandible rests during the final upper-skull stage. Mirror edits remain enabled for the mandible. The full original fossil scan is present, with no segmentation, cropping of geometry, decimation or mesh changes. A wider fixed camera shows the skull and nearby neck, ribs, shoulders and parts of the legs. Scan alpha fades from 1 to 0.05 over 1.5 seconds, followed by a one-frame proxy reveal. The model and two slider videos share a 26-second, 416-frame loop at 16 fps and the full-skull-edits sync group. Slider samples are identical to the keyed Blender values. Source scene: full_skull_proxy/scene/trex_full_skull_proxy.blend, unchanged. Animation scene, scripts, samples and validation: full_skull_proxy/combined_edit_video/. Source scan: Tyrannosaurus Rex skeleton by Rigsters, CC BY 4.0, https://sketchfab.com/3d-models/tyrannosaurus-rex-skeleton-77e21c4e5d65468bbe11780ae0557b95 .
 
 ---
 
-## Slide 4
+## Slide 7
 <!-- slide: slide-16dcug5y -->
 
 Added the existing headless render of one actual upper tooth proxy beside the tooth equations. The illustration shows the fitted crown surface, sampled elliptical sections, and its curved centerline. The source is the tallest stored upper crown from Skull Controls in full_skull_proxy/scene/trex_full_skull_proxy.blend. Render source: full_skull_proxy/slide4/scripts/render_primitives.py; asset: assets/skull_primitives_tooth_sweep.png. It is a separate editable image object; no source geometry was modified.
@@ -44,12 +83,12 @@ Upper-skull visual construction only. Read the top row left to right, follow the
 
 ---
 
-## Slide 5
+## Slide 8
 <!-- slide: slide-90 -->
 
 ---
 
-## Slide 6
+## Slide 9
 <!-- slide: slide-khij9xxi -->
 
 Notes
@@ -73,12 +112,12 @@ Left panel: walk. Right panel: run. Both show the actual leg_proxy_v3 rig at hal
 
 ---
 
-## Slide 7
+## Slide 10
 <!-- slide: slide-9itsdizd -->
 
 ---
 
-## Slide 8
+## Slide 11
 <!-- slide: slide-1jccacdx -->
 
 Front bumper cover. The coordinate u runs across the nose and v runs down the cover. A curved patch wraps across the nose and bulges outward through its middle. The Impact shape key scales a prescribed displacement field. The lower edge ripples and the front corner folds back. Each face has a break threshold bᵢ. Lower faces generally drop out first, exposing the separate beam. The top strip and outer ends have thresholds above the slider maximum. Source: body_model/scripts/build.py, bumper and endpt.
@@ -98,39 +137,39 @@ Sources: body_model/scripts/build.py (deck, mesh, glazing, bumper), details.py (
 
 ---
 
-## Slide 9
+## Slide 12
 <!-- slide: slide-wl4jec1e -->
 
 ---
 
-## Slide 10
+## Slide 13
 <!-- slide: slide-4av4j8su -->
 
 ---
 
-## Slide 11
+## Slide 14
 <!-- slide: slide-r4ovt0fa -->
 
 Radius: default 0.14766194, minimum 0.100, maximum 0.170. Zero edit means the scan-aligned default. Scan alpha fades 1 to 0.05 in 1.5 seconds, followed by a one-frame proxy reveal and a five-second radius sweep. Native bone lengths, shoulder anchor and five sphere contacts are preserved. Source scan: Löwe by noe-3d.at, Sketchfab, CC-BY-NC-4.0. https://sketchfab.com/3d-models/lowe-4afeca000f444619ad581a30aa4fd17e ; https://creativecommons.org/licenses/by-nc/4.0/
 
 ---
 
-## Slide 12
+## Slide 15
 <!-- slide: slide-f4eaxfli -->
 
 ---
 
-## Slide 13
+## Slide 16
 <!-- slide: slide-0wefw680 -->
 
 ---
 
-## Slide 14
+## Slide 17
 <!-- slide: slide-vt01e3w4 -->
 
 ---
 
-## Slide 15
+## Slide 18
 <!-- slide: slide-242 -->
 
 REUSABLE GEOMETRIC BREAKDOWN TEMPLATE
@@ -142,8 +181,8 @@ Reference: slide 4 of this DeckWerk project, as inspected on 2026-12-06. Its fit
 
 ---
 
-## 16 · Agentic graphics: program synthesis
-<!-- slide: slide-263 -->
+## 19 · Agentic graphics: program synthesis
+<!-- slide: slide-ozf17ys8 -->
 
 Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.
 Panel (a): a feed-forward model with trained weights phi predicts a scene in its prescribed output family.
@@ -155,8 +194,8 @@ All text, formulas, boxes and connectors are native DeckWerk objects. No web com
 
 ---
 
-## 17 · Agentic graphics: program synthesis copy
-<!-- slide: slide-clu3e9e8 -->
+## 20 · Agentic graphics: program synthesis copy
+<!-- slide: slide-6cpv199d -->
 
 Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.
 Panel (a): a feed-forward model with trained weights phi predicts a scene in its prescribed output family.
@@ -168,8 +207,8 @@ All text, formulas, boxes and connectors are native DeckWerk objects. No web com
 
 ---
 
-## 18 · Agentic graphics: program synthesis copy copy
-<!-- slide: slide-pyp6m8t8 -->
+## 21 · Agentic graphics: program synthesis copy copy
+<!-- slide: slide-66e0pqon -->
 
 Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.
 Panel (a): a feed-forward model with trained weights phi predicts a scene in its prescribed output family.

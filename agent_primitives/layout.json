@@ -25,7 +25,7 @@
       "type": "slide",
       "title": "Test-time optimization",
       "deck": "gpt_proxy_geom",
-      "slide": 16,
+      "slide": 19,
       "theme": "website",
       "src": "slides/test-time-optimization.html",
       "maxWidth": 800,
@@ -40,7 +40,7 @@
       "type": "slide",
       "title": "Feed-forward prediction",
       "deck": "gpt_proxy_geom",
-      "slide": 17,
+      "slide": 20,
       "theme": "website",
       "src": "slides/feed-forward.html",
       "maxWidth": 800,
@@ -55,7 +55,7 @@
       "type": "slide",
       "title": "Synthesizing editable scene programs",
       "deck": "gpt_proxy_geom",
-      "slide": 18,
+      "slide": 21,
       "theme": "website",
       "src": "slides/agentic-graphics.html",
       "maxWidth": 800,
@@ -73,36 +73,36 @@
       "slides": [
         {
           "label": "T-Rex tail",
-          "slide": 1,
+          "slide": 4,
           "theme": "dark",
           "secondaryTheme": "dark",
-          "secondarySlide": 2
+          "secondarySlide": 5
         },
         {
           "label": "T-Rex head",
-          "slide": 3,
+          "slide": 6,
           "theme": "dark",
           "secondaryTheme": "dark",
-          "secondarySlide": 4
+          "secondarySlide": 7
         },
         {
           "label": "T-Rex legs",
-          "slide": 5,
+          "slide": 8,
           "theme": "dark",
           "secondaryTheme": "dark",
-          "secondarySlide": 6
+          "secondarySlide": 9
         },
         {
           "label": "Hatchback",
-          "slide": 7,
+          "slide": 10,
           "theme": "dark",
           "secondaryTheme": "dark",
           "syncVideos": true,
-          "secondarySlide": 8
+          "secondarySlide": 11
         },
         {
           "label": "Elephant",
-          "slide": 9,
+          "slide": 12,
           "theme": "dark",
           "syncVideos": true
         }

@@ -196,6 +196,1294 @@
   "morphEasing": "ease-in-out",
   "slides": [
     {
+      "id": "slide-263",
+      "name": "Agentic graphics: program synthesis",
+      "background": {
+        "color": "#282826",
+        "image": null
+      },
+      "notes": "Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.\nPanel (a): a feed-forward model with trained weights phi predicts a scene in its prescribed output family.\nPanel (b): theta is optimized under a fixed scene representation B and prescribed objective L. G denotes the target observations. This is a fixed-representation baseline, not a claim that every optimization method has immutable topology or structure.\nPanel (c): the coding agent searches over the executable scene program Gamma. C executes it to yield B_Gamma. Views I_Gamma = R(B_Gamma), execution diagnostics, and edit checks inform revisions. Desired edits condition construction of the representation. The program and the editable scene are deliverables. Numerical fitting can occur within this agentic process. The diagram is conceptual and does not claim that any particular automated edit metric or loss is implemented.\nThe blue accent identifies the agent and program search. Gold identifies optimized parameters in the fixed-representation baseline. Teal identifies desired edits, editable output, and evaluation feedback. These meanings are always accompanied by text.\nSources: sections/01-introduction.md and sections/02-formulation.md of this blog, as read December 6, 2026. Cho et al., Agentic Geometric Perception, Figure 2 and related work: https://arxiv.org/pdf/2612.06322 . The paper searches over inference procedures; this adaptation focuses on synthesizing scene representations and edit controls.\nAll text, formulas, boxes and connectors are native DeckWerk objects. No web component or flattened figure image.",
+      "elements": [
+        {
+          "id": "shape-tn33b21i",
+          "x": 394,
+          "y": 533,
+          "w": 270,
+          "h": 1,
+          "rot": 0,
+          "z": 4,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-a-in-model",
+          "type": "shape",
+          "shape": "path",
+          "fill": null,
+          "stroke": "#e8ece6",
+          "strokeWidth": 2,
+          "radius": 0,
+          "path": "M 0 0 L 270 0",
+          "pathSize": {
+            "w": 270,
+            "h": 1
+          },
+          "arrowStart": false,
+          "arrowEnd": true,
+          "arrowSize": 10
+        },
+        {
+          "id": "text-zdlzm93f",
+          "x": 54,
+          "y": 574,
+          "w": 300,
+          "h": 36,
+          "rot": 0,
+          "z": 9,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#b8bcb6",
+            "font-size": "24px"
+          },
+          "morphId": null,
+          "lineageId": "agf-a-fixed",
+          "type": "text",
+          "html": "<p>Input $x$</p><p><br></p>",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "agf-b-heading",
+          "x": 38,
+          "y": 409,
+          "w": 672,
+          "h": 48,
+          "rot": 0,
+          "z": 12,
+          "opacity": 1,
+          "class": [
+            "role-heading"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "500",
+            "color": "#faf9f5",
+            "font-size": "34px"
+          },
+          "type": "text",
+          "html": "<span style=\"font-size: 30px;\">(a) Test-time optimization</span>",
+          "align": "left",
+          "valign": "top"
+        },
+        {
+          "id": "agf-b-params-box",
+          "x": 694,
+          "y": 485,
+          "w": 460,
+          "h": 96,
+          "rot": 0,
+          "z": 13,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "type": "shape",
+          "shape": "rect",
+          "fill": null,
+          "stroke": "#FFD166",
+          "strokeWidth": 2,
+          "radius": 10,
+          "path": null,
+          "pathSize": null,
+          "arrowStart": false,
+          "arrowEnd": false
+        },
+        {
+          "id": "agf-b-params",
+          "x": 714,
+          "y": 512,
+          "w": 420,
+          "h": 42,
+          "rot": 0,
+          "z": 14,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#FFD166",
+            "font-size": "28px"
+          },
+          "type": "text",
+          "html": "Parameters $\\theta$",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "agf-b-rep-output",
+          "x": 1184,
+          "y": 533,
+          "w": 260,
+          "h": 1,
+          "rot": 0,
+          "z": 15,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "type": "shape",
+          "shape": "path",
+          "fill": null,
+          "stroke": "#e8ece6",
+          "strokeWidth": 2,
+          "radius": 0,
+          "path": "M 0 0 L 260 0",
+          "pathSize": {
+            "w": 260,
+            "h": 1
+          },
+          "arrowStart": false,
+          "arrowEnd": true,
+          "arrowSize": 10
+        },
+        {
+          "id": "agf-b-output",
+          "x": 1484,
+          "y": 512,
+          "w": 330,
+          "h": 42,
+          "rot": 0,
+          "z": 16,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#faf9f5",
+            "font-size": "28px"
+          },
+          "type": "text",
+          "html": "Estimate $y$",
+          "align": "left",
+          "valign": "top"
+        },
+        {
+          "id": "agf-b-objective",
+          "x": 624,
+          "y": 593,
+          "w": 600,
+          "h": 42,
+          "rot": 0,
+          "z": 17,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#FFD166",
+            "font-size": "24px"
+          },
+          "type": "text",
+          "html": "minimize predefined $\\mathcal{L}(\\theta;x)$",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "text-u11s2a7a",
+          "x": 54,
+          "y": 490,
+          "w": 300,
+          "h": 76,
+          "rot": 0,
+          "z": 44,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#faf9f5",
+            "font-size": "26px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-input",
+          "type": "text",
+          "html": "<p>Image(s) / Video</p><p>/ Text</p>",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "text-a9ymebvg",
+          "x": 1244,
+          "y": 475,
+          "w": 160,
+          "h": 38,
+          "rot": 0,
+          "z": 46,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#b8bcb6",
+            "font-size": "26px"
+          },
+          "morphId": null,
+          "lineageId": "agf-a-fixed",
+          "type": "text",
+          "html": "<p>$g$</p>",
+          "align": "center",
+          "valign": "top"
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "slide-clu3e9e8",
+      "name": "Agentic graphics: program synthesis copy",
+      "background": {
+        "color": "#282826",
+        "image": null
+      },
+      "notes": "Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.\nPanel (a): a feed-forward model with trained weights phi predicts a scene in its prescribed output family.\nPanel (b): theta is optimized under a fixed scene representation B and prescribed objective L. G denotes the target observations. This is a fixed-representation baseline, not a claim that every optimization method has immutable topology or structure.\nPanel (c): the coding agent searches over the executable scene program Gamma. C executes it to yield B_Gamma. Views I_Gamma = R(B_Gamma), execution diagnostics, and edit checks inform revisions. Desired edits condition construction of the representation. The program and the editable scene are deliverables. Numerical fitting can occur within this agentic process. The diagram is conceptual and does not claim that any particular automated edit metric or loss is implemented.\nThe blue accent identifies the agent and program search. Gold identifies optimized parameters in the fixed-representation baseline. Teal identifies desired edits, editable output, and evaluation feedback. These meanings are always accompanied by text.\nSources: sections/01-introduction.md and sections/02-formulation.md of this blog, as read December 6, 2026. Cho et al., Agentic Geometric Perception, Figure 2 and related work: https://arxiv.org/pdf/2612.06322 . The paper searches over inference procedures; this adaptation focuses on synthesizing scene representations and edit controls.\nAll text, formulas, boxes and connectors are native DeckWerk objects. No web component or flattened figure image.",
+      "morphFromPrevious": false,
+      "elements": [
+        {
+          "id": "text-rl4t3nc7",
+          "x": 42,
+          "y": 369,
+          "w": 443,
+          "h": 48,
+          "rot": 0,
+          "z": 2,
+          "opacity": 1,
+          "class": [
+            "role-heading"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "500",
+            "color": "#faf9f5",
+            "font-size": "34px"
+          },
+          "morphId": null,
+          "lineageId": "agf-a-heading",
+          "type": "text",
+          "html": "<span style=\"font-size: 30px;\">(b) Feed-forward</span>",
+          "align": "left",
+          "valign": "top"
+        },
+        {
+          "id": "shape-6357tuio",
+          "x": 398,
+          "y": 493,
+          "w": 270,
+          "h": 1,
+          "rot": 0,
+          "z": 3,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-a-in-model",
+          "type": "shape",
+          "shape": "path",
+          "fill": null,
+          "stroke": "#e8ece6",
+          "strokeWidth": 2,
+          "radius": 0,
+          "path": "M 0 0 L 270 0",
+          "pathSize": {
+            "w": 270,
+            "h": 1
+          },
+          "arrowStart": false,
+          "arrowEnd": true,
+          "arrowSize": 10
+        },
+        {
+          "id": "shape-i31yy5dy",
+          "x": 698,
+          "y": 445,
+          "w": 460,
+          "h": 96,
+          "rot": 0,
+          "z": 5,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-a-model-box",
+          "type": "shape",
+          "shape": "rect",
+          "fill": null,
+          "stroke": "#737771",
+          "strokeWidth": 2,
+          "radius": 10,
+          "path": null,
+          "pathSize": null,
+          "arrowStart": false,
+          "arrowEnd": false
+        },
+        {
+          "id": "text-jdo9ke1j",
+          "x": 718,
+          "y": 472,
+          "w": 420,
+          "h": 42,
+          "rot": 0,
+          "z": 6,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#faf9f5",
+            "font-size": "28px"
+          },
+          "morphId": null,
+          "lineageId": "agf-a-model",
+          "type": "text",
+          "html": "Trained model $f_\\phi$",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "shape-jhzrfd48",
+          "x": 1188,
+          "y": 493,
+          "w": 260,
+          "h": 1,
+          "rot": 0,
+          "z": 7,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-a-model-out",
+          "type": "shape",
+          "shape": "path",
+          "fill": null,
+          "stroke": "#e8ece6",
+          "strokeWidth": 2,
+          "radius": 0,
+          "path": "M 0 0 L 260 0",
+          "pathSize": {
+            "w": 260,
+            "h": 1
+          },
+          "arrowStart": false,
+          "arrowEnd": true,
+          "arrowSize": 10
+        },
+        {
+          "id": "text-o5yi6aiz",
+          "x": 1488,
+          "y": 472,
+          "w": 330,
+          "h": 42,
+          "rot": 0,
+          "z": 8,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#faf9f5",
+            "font-size": "28px"
+          },
+          "morphId": null,
+          "lineageId": "agf-a-output",
+          "type": "text",
+          "html": "Estimate $y$",
+          "align": "left",
+          "valign": "top"
+        },
+        {
+          "id": "text-uvjc42jk",
+          "x": 58,
+          "y": 534,
+          "w": 300,
+          "h": 36,
+          "rot": 0,
+          "z": 10,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#b8bcb6",
+            "font-size": "24px"
+          },
+          "morphId": null,
+          "lineageId": "agf-a-fixed",
+          "type": "text",
+          "html": "<p>Input $x$</p><p><br></p>",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "text-y4dz9jfp",
+          "x": 58,
+          "y": 450,
+          "w": 300,
+          "h": 76,
+          "rot": 0,
+          "z": 45,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#faf9f5",
+            "font-size": "26px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-input",
+          "type": "text",
+          "html": "<p>Image(s) / Video</p><p>/ Text</p>",
+          "align": "center",
+          "valign": "top"
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "slide-pyp6m8t8",
+      "name": "Agentic graphics: program synthesis copy copy",
+      "background": {
+        "color": "#282826",
+        "image": null
+      },
+      "notes": "Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.\nPanel (a): a feed-forward model with trained weights phi predicts a scene in its prescribed output family.\nPanel (b): theta is optimized under a fixed scene representation B and prescribed objective L. G denotes the target observations. This is a fixed-representation baseline, not a claim that every optimization method has immutable topology or structure.\nPanel (c): the coding agent searches over the executable scene program Gamma. C executes it to yield B_Gamma. Views I_Gamma = R(B_Gamma), execution diagnostics, and edit checks inform revisions. Desired edits condition construction of the representation. The program and the editable scene are deliverables. Numerical fitting can occur within this agentic process. The diagram is conceptual and does not claim that any particular automated edit metric or loss is implemented.\nThe blue accent identifies the agent and program search. Gold identifies optimized parameters in the fixed-representation baseline. Teal identifies desired edits, editable output, and evaluation feedback. These meanings are always accompanied by text.\nSources: sections/01-introduction.md and sections/02-formulation.md of this blog, as read December 6, 2026. Cho et al., Agentic Geometric Perception, Figure 2 and related work: https://arxiv.org/pdf/2612.06322 . The paper searches over inference procedures; this adaptation focuses on synthesizing scene representations and edit controls.\nAll text, formulas, boxes and connectors are native DeckWerk objects. No web component or flattened figure image.",
+      "morphFromPrevious": false,
+      "elements": [
+        {
+          "id": "text-zvjtr1yq",
+          "x": 41,
+          "y": 318,
+          "w": 1600,
+          "h": 48,
+          "rot": 0,
+          "z": 20,
+          "opacity": 1,
+          "class": [
+            "role-heading"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "500",
+            "color": "#faf9f5",
+            "font-size": "34px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-heading",
+          "type": "text",
+          "html": "<span style=\"font-size: 30px;\">(c) Agentic graphics-program synthesis</span>",
+          "align": "left",
+          "valign": "top"
+        },
+        {
+          "id": "text-fyc38by6",
+          "x": 41,
+          "y": 370,
+          "w": 1750,
+          "h": 38,
+          "rot": 0,
+          "z": 21,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#8BCAFF",
+            "font-size": "24px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-search",
+          "type": "text",
+          "html": "Search over scene structure, geometry, and edit controls",
+          "align": "left",
+          "valign": "top"
+        },
+        {
+          "id": "text-dsdaxx0q",
+          "x": 41,
+          "y": 623,
+          "w": 300,
+          "h": 76,
+          "rot": 0,
+          "z": 22,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#faf9f5",
+            "font-size": "26px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-input",
+          "type": "text",
+          "html": "<p>Image(s) / Video</p><p>/ Text</p>",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "text-zhhlxfzd",
+          "x": 41,
+          "y": 714,
+          "w": 300,
+          "h": 38,
+          "rot": 0,
+          "z": 23,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#b5d9d8",
+            "font-size": "24px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-edit-request",
+          "type": "text",
+          "html": "+ desired edits",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "shape-enk0jaqn",
+          "x": 341,
+          "y": 677,
+          "w": 42,
+          "h": 1,
+          "rot": 0,
+          "z": 24,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-c-input-agent",
+          "type": "shape",
+          "shape": "path",
+          "fill": null,
+          "stroke": "#e8ece6",
+          "strokeWidth": 2,
+          "radius": 0,
+          "path": "M 0 0 L 42 0",
+          "pathSize": {
+            "w": 42,
+            "h": 1
+          },
+          "arrowStart": false,
+          "arrowEnd": true,
+          "arrowSize": 10
+        },
+        {
+          "id": "shape-v6mx8wui",
+          "x": 403,
+          "y": 622,
+          "w": 244,
+          "h": 110,
+          "rot": 0,
+          "z": 25,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-c-agent-box",
+          "type": "shape",
+          "shape": "rect",
+          "fill": null,
+          "stroke": "#8BCAFF",
+          "strokeWidth": 2,
+          "radius": 10,
+          "path": null,
+          "pathSize": null,
+          "arrowStart": false,
+          "arrowEnd": false
+        },
+        {
+          "id": "shape-53gw3ghd",
+          "x": 327,
+          "y": 424,
+          "w": 396,
+          "h": 150,
+          "rot": 0,
+          "z": 25,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-c-agent-box",
+          "type": "shape",
+          "shape": "rect",
+          "fill": null,
+          "stroke": "#d0789e",
+          "strokeWidth": 2,
+          "radius": 10,
+          "path": null,
+          "pathSize": null,
+          "arrowStart": false,
+          "arrowEnd": false
+        },
+        {
+          "id": "text-tympp7xw",
+          "x": 421,
+          "y": 658,
+          "w": 208,
+          "h": 42,
+          "rot": 0,
+          "z": 26,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "500",
+            "color": "#8BCAFF",
+            "font-size": "28px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-agent",
+          "type": "text",
+          "html": "Coding agent",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "shape-9bl49yju",
+          "x": 667,
+          "y": 677,
+          "w": 60,
+          "h": 1,
+          "rot": 0,
+          "z": 27,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-c-write",
+          "type": "shape",
+          "shape": "path",
+          "fill": null,
+          "stroke": "#8BCAFF",
+          "strokeWidth": 2,
+          "radius": 0,
+          "path": "M 0 0 L 60 0",
+          "pathSize": {
+            "w": 60,
+            "h": 1
+          },
+          "arrowStart": false,
+          "arrowEnd": true,
+          "arrowSize": 10
+        },
+        {
+          "id": "shape-zejoxcma",
+          "x": 525,
+          "y": 586,
+          "w": 1,
+          "h": 26,
+          "rot": 0,
+          "z": 27,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-c-write",
+          "type": "shape",
+          "shape": "path",
+          "fill": null,
+          "stroke": "#d0789e",
+          "strokeWidth": 2,
+          "radius": 0,
+          "path": "M 0 0 L 0 26",
+          "pathSize": {
+            "w": 1,
+            "h": 26
+          },
+          "arrowStart": false,
+          "arrowEnd": true,
+          "arrowSize": 10
+        },
+        {
+          "id": "text-at4kl870",
+          "x": 652,
+          "y": 623,
+          "w": 90,
+          "h": 32,
+          "rot": 0,
+          "z": 28,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#b8bcb6",
+            "font-size": "22px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-write-label",
+          "type": "text",
+          "html": "write",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "shape-7albjir0",
+          "x": 747,
+          "y": 610,
+          "w": 430,
+          "h": 134,
+          "rot": 0,
+          "z": 29,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-c-program-box",
+          "type": "shape",
+          "shape": "rect",
+          "fill": null,
+          "stroke": "#8BCAFF",
+          "strokeWidth": 2,
+          "radius": 10,
+          "path": null,
+          "pathSize": null,
+          "arrowStart": false,
+          "arrowEnd": false
+        },
+        {
+          "id": "text-crcwaba1",
+          "x": 769,
+          "y": 633,
+          "w": 386,
+          "h": 44,
+          "rot": 0,
+          "z": 30,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "500",
+            "color": "#8BCAFF",
+            "font-size": "28px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-program-title",
+          "type": "text",
+          "html": "Scene program $\\Gamma$",
+          "align": "left",
+          "valign": "top"
+        },
+        {
+          "id": "text-xv2899pw",
+          "x": 769,
+          "y": 677,
+          "w": 386,
+          "h": 60,
+          "rot": 0,
+          "z": 31,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#faf9f5",
+            "font-size": "22px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-program-content",
+          "type": "text",
+          "html": "Primitives + motion<br>+ controls",
+          "align": "left",
+          "valign": "top"
+        },
+        {
+          "id": "shape-iggswh3y",
+          "x": 1197,
+          "y": 677,
+          "w": 60,
+          "h": 1,
+          "rot": 0,
+          "z": 32,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-c-execute",
+          "type": "shape",
+          "shape": "path",
+          "fill": null,
+          "stroke": "#e8ece6",
+          "strokeWidth": 2,
+          "radius": 0,
+          "path": "M 0 0 L 60 0",
+          "pathSize": {
+            "w": 60,
+            "h": 1
+          },
+          "arrowStart": false,
+          "arrowEnd": true,
+          "arrowSize": 10
+        },
+        {
+          "id": "shape-nwnw85om",
+          "x": 1583,
+          "y": 677,
+          "w": 42,
+          "h": 1,
+          "rot": 0,
+          "z": 32,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-c-execute",
+          "type": "shape",
+          "shape": "path",
+          "fill": null,
+          "stroke": "#e8ece6",
+          "strokeWidth": 2,
+          "radius": 0,
+          "path": "M 0 0 L 42 0",
+          "pathSize": {
+            "w": 42,
+            "h": 1
+          },
+          "arrowStart": false,
+          "arrowEnd": true,
+          "arrowSize": 10
+        },
+        {
+          "id": "text-4m6bb6ra",
+          "x": 1180,
+          "y": 623,
+          "w": 98,
+          "h": 32,
+          "rot": 0,
+          "z": 33,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#b8bcb6",
+            "font-size": "22px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-execute-label",
+          "type": "text",
+          "html": "execute",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "shape-n8dn72hy",
+          "x": 1287,
+          "y": 622,
+          "w": 286,
+          "h": 110,
+          "rot": 0,
+          "z": 34,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-c-scene-box",
+          "type": "shape",
+          "shape": "rect",
+          "fill": null,
+          "stroke": "#b5d9d8",
+          "strokeWidth": 2,
+          "radius": 10,
+          "path": null,
+          "pathSize": null,
+          "arrowStart": false,
+          "arrowEnd": false
+        },
+        {
+          "id": "text-0miyffxh",
+          "x": 1299,
+          "y": 637,
+          "w": 262,
+          "h": 40,
+          "rot": 0,
+          "z": 35,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "500",
+            "color": "#b5d9d8",
+            "font-size": "28px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-scene-title",
+          "type": "text",
+          "html": "Editable scene",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "text-ztnce2e5",
+          "x": 1299,
+          "y": 683,
+          "w": 262,
+          "h": 40,
+          "rot": 0,
+          "z": 36,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#faf9f5",
+            "font-size": "26px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-scene-eq",
+          "type": "text",
+          "html": "$B_\\Gamma=\\mathcal{C}(\\Gamma)$",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "shape-cy0xxmfr",
+          "x": 1430,
+          "y": 752,
+          "w": 1,
+          "h": 36,
+          "rot": 0,
+          "z": 37,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-c-render",
+          "type": "shape",
+          "shape": "path",
+          "fill": null,
+          "stroke": "#e8ece6",
+          "strokeWidth": 2,
+          "radius": 0,
+          "path": "M 0 0 L 0 36",
+          "pathSize": {
+            "w": 1,
+            "h": 36
+          },
+          "arrowStart": false,
+          "arrowEnd": true,
+          "arrowSize": 10
+        },
+        {
+          "id": "text-eb1blkq3",
+          "x": 1449,
+          "y": 752,
+          "w": 100,
+          "h": 34,
+          "rot": 0,
+          "z": 38,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#b8bcb6",
+            "font-size": "22px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-render-label",
+          "type": "text",
+          "html": "render",
+          "align": "left",
+          "valign": "top"
+        },
+        {
+          "id": "text-172f6vnj",
+          "x": 1297,
+          "y": 798,
+          "w": 140,
+          "h": 40,
+          "rot": 0,
+          "z": 39,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#faf9f5",
+            "font-size": "28px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-renderings",
+          "type": "text",
+          "html": "Views",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "text-aiedqxm4",
+          "x": 1447,
+          "y": 798,
+          "w": 100,
+          "h": 40,
+          "rot": 0,
+          "z": 40,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#faf9f5",
+            "font-size": "28px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-render-eq",
+          "type": "text",
+          "html": "$I_\\Gamma$",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "shape-knmmqv7k",
+          "x": 605,
+          "y": 752,
+          "w": 672,
+          "h": 94,
+          "rot": 0,
+          "z": 41,
+          "opacity": 1,
+          "class": [],
+          "style": {},
+          "morphId": null,
+          "lineageId": "agf-c-feedback",
+          "type": "shape",
+          "shape": "path",
+          "fill": null,
+          "stroke": "#b5d9d8",
+          "strokeWidth": 2,
+          "radius": 0,
+          "path": "M 672 94 L 0 94 L 0 0",
+          "pathSize": {
+            "w": 672,
+            "h": 94
+          },
+          "arrowStart": false,
+          "arrowEnd": true,
+          "arrowSize": 10
+        },
+        {
+          "id": "text-qvrmozit",
+          "x": 347,
+          "y": 434,
+          "w": 356,
+          "h": 130,
+          "rot": 0,
+          "z": 42,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "font-size": "22px",
+            "color": "#d0789e"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-tools",
+          "type": "text",
+          "html": "<p><span style=\"font-size:28px;font-weight:500\">Tools</span></p><p>geometry library</p><p>numerical fitting</p><p>feed-forward models</p>",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "text-2apocoqh",
+          "x": 657,
+          "y": 774,
+          "w": 610,
+          "h": 62,
+          "rot": 0,
+          "z": 43,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#b5d9d8",
+            "font-size": "24px"
+          },
+          "morphId": null,
+          "lineageId": "agf-c-feedback-label",
+          "type": "text",
+          "html": "Feedback: renderings, diagnostics,<br>edit checks",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "text-ujo8jyzm",
+          "x": 41,
+          "y": 760,
+          "w": 300,
+          "h": 36,
+          "rot": 0,
+          "z": 47,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#b8bcb6",
+            "font-size": "24px"
+          },
+          "morphId": null,
+          "lineageId": "agf-a-fixed",
+          "type": "text",
+          "html": "<p>Input $x$</p><p><br></p>",
+          "align": "center",
+          "valign": "top"
+        },
+        {
+          "id": "text-dr24pcrg",
+          "x": 1645,
+          "y": 658,
+          "w": 188,
+          "h": 44,
+          "rot": 0,
+          "z": 48,
+          "opacity": 1,
+          "class": [
+            "role-body"
+          ],
+          "style": {
+            "font-family": "Roboto Mono,monospace",
+            "line-height": "1.25",
+            "letter-spacing": "0",
+            "font-weight": "400",
+            "color": "#faf9f5",
+            "font-size": "28px"
+          },
+          "morphId": null,
+          "lineageId": "agf-b-output",
+          "type": "text",
+          "html": "Estimate $y$",
+          "align": "center",
+          "valign": "top"
+        }
+      ],
+      "timeline": []
+    },
+    {
       "id": "slide-8qx4ipie",
       "name": "",
       "background": {
@@ -4271,8 +5559,8 @@
         },
         {
           "id": "text-hdqnruxa",
-          "x": 1598,
-          "y": 429,
+          "x": 1395,
+          "y": 677,
           "w": 241,
           "h": 62,
           "rot": 0,
@@ -4314,6 +5602,29 @@
           "valign": "top"
         },
         {
+          "id": "text-73wq7cdl",
+          "x": 16,
+          "y": 391,
+          "w": 241,
+          "h": 100,
+          "rot": 0,
+          "z": 6,
+          "opacity": 1,
+          "class": [],
+          "style": {
+            "font-family": "'Roboto Mono',monospace",
+            "font-size": "24px",
+            "font-weight": "500",
+            "color": "#faf9f5"
+          },
+          "morphId": null,
+          "lineageId": "text-proxy-tube-title",
+          "type": "text",
+          "html": "<span style=\"font-size: 20px; font-style: italic; font-weight: 400;\">\"generate a morphable model of an elephant...\"</span>",
+          "align": "left",
+          "valign": "top"
+        },
+        {
           "id": "shape-2tqaz6o7",
           "x": 101,
           "y": 510,
@@ -4344,17 +5655,17 @@
         },
         {
           "id": "elephant-video-sliders",
-          "x": 1549,
-          "y": 520,
-          "w": 338,
-          "h": 509,
+          "x": 1120,
+          "y": 739,
+          "w": 780,
+          "h": 304,
           "rot": 0,
           "z": 8,
           "opacity": 1,
           "class": [],
           "style": {},
           "type": "video",
-          "src": "assets/elephant_hero/elephant_sliders.webm",
+          "src": "assets/elephant_hero/elephant_all15_sliders.webm",
           "fit": "contain",
           "autoplay": true,
           "loop": true,
@@ -4362,95 +5673,79 @@
           "controls": false,
           "start": 0,
           "end": null,
-          "poster": "assets/elephant_hero/elephant_sliders.png",
+          "poster": "assets/elephant_hero/elephant_all15_sliders.png",
           "syncGroup": "elephant-morph",
           "syncLength": "shortest",
-          "sourceBox": null
+          "sourceBox": {
+            "x": 0,
+            "y": 0,
+            "w": 780,
+            "h": 330
+          }
         },
         {
           "id": "elephant-video-eevee",
-          "x": 259,
+          "x": 262,
           "y": 163,
-          "w": 866,
-          "h": 791,
+          "w": 950,
+          "h": 795,
           "rot": 0,
           "z": 9,
           "opacity": 1,
           "class": [],
           "style": {},
           "type": "video",
-          "src": "assets/elephant_hero/elephant_eevee.webm",
+          "src": "assets/elephant_hero/elephant_all15_eevee.webm",
           "fit": "contain",
           "autoplay": true,
           "loop": true,
           "muted": true,
           "controls": false,
+          "borderColor": "#000000",
           "borderWidth": 0,
           "start": 0,
           "end": null,
-          "poster": "assets/elephant_hero/elephant_eevee.png",
+          "poster": "assets/elephant_hero/elephant_all15_eevee.png",
           "syncGroup": "elephant-morph",
           "syncLength": "shortest",
           "sourceBox": {
-            "x": 0,
-            "y": 0,
-            "w": 928,
-            "h": 791
+            "x": -46,
+            "y": -44,
+            "w": 1067,
+            "h": 910
           }
         },
         {
           "id": "elephant-video-wireframe",
-          "x": 1072,
-          "y": 163,
-          "w": 564,
-          "h": 473,
+          "x": 1168,
+          "y": 149,
+          "w": 645,
+          "h": 541,
           "rot": 0,
           "z": 10,
           "opacity": 1,
           "class": [],
           "style": {},
           "type": "video",
-          "src": "assets/elephant_hero/elephant_wireframe.webm",
+          "src": "assets/elephant_hero/elephant_all15_hero_back_rig.webm",
           "fit": "contain",
           "autoplay": true,
           "loop": true,
           "muted": true,
           "controls": false,
+          "borderColor": "#000000",
           "borderWidth": 0,
           "start": 0,
           "end": null,
-          "poster": "assets/elephant_hero/elephant_wireframe.png",
+          "poster": "assets/elephant_hero/elephant_all15_hero_back_rig.png",
           "syncGroup": "elephant-morph",
           "syncLength": "shortest",
           "sourceBox": {
-            "x": -14,
-            "y": -41,
-            "w": 603,
-            "h": 514
+            "x": -16,
+            "y": -47,
+            "w": 690,
+            "h": 588
           }
-        },
-        {
-          "id": "text-73wq7cdl",
-          "x": 16,
-          "y": 391,
-          "w": 241,
-          "h": 100,
-          "rot": 0,
-          "z": 6,
-          "opacity": 1,
-          "class": [],
-          "style": {
-            "font-family": "'Roboto Mono',monospace",
-            "font-size": "24px",
-            "font-weight": "500",
-            "color": "#faf9f5"
-          },
-          "morphId": null,
-          "lineageId": "text-proxy-tube-title",
-          "type": "text",
-          "html": "<span style=\"font-size: 20px; font-style: italic; font-weight: 400;\">\"generate a morphable model of an elephant...\"</span>",
-          "align": "left",
-          "valign": "top"
         }
       ],
       "timeline": []
@@ -7277,16 +8572,17 @@
       "timeline": []
     },
     {
-      "id": "slide-263",
+      "id": "slide-ozf17ys8",
       "name": "Agentic graphics: program synthesis",
       "background": {
         "color": "#282826",
         "image": null
       },
       "notes": "Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.\nPanel (a): a feed-forward model with trained weights phi predicts a scene in its prescribed output family.\nPanel (b): theta is optimized under a fixed scene representation B and prescribed objective L. G denotes the target observations. This is a fixed-representation baseline, not a claim that every optimization method has immutable topology or structure.\nPanel (c): the coding agent searches over the executable scene program Gamma. C executes it to yield B_Gamma. Views I_Gamma = R(B_Gamma), execution diagnostics, and edit checks inform revisions. Desired edits condition construction of the representation. The program and the editable scene are deliverables. Numerical fitting can occur within this agentic process. The diagram is conceptual and does not claim that any particular automated edit metric or loss is implemented.\nThe blue accent identifies the agent and program search. Gold identifies optimized parameters in the fixed-representation baseline. Teal identifies desired edits, editable output, and evaluation feedback. These meanings are always accompanied by text.\nSources: sections/01-introduction.md and sections/02-formulation.md of this blog, as read December 6, 2026. Cho et al., Agentic Geometric Perception, Figure 2 and related work: https://arxiv.org/pdf/2612.06322 . The paper searches over inference procedures; this adaptation focuses on synthesizing scene representations and edit controls.\nAll text, formulas, boxes and connectors are native DeckWerk objects. No web component or flattened figure image.",
+      "morphFromPrevious": false,
       "elements": [
         {
-          "id": "shape-tn33b21i",
+          "id": "shape-z1i3olj8",
           "x": 394,
           "y": 533,
           "w": 270,
@@ -7314,7 +8610,7 @@
           "arrowSize": 10
         },
         {
-          "id": "text-zdlzm93f",
+          "id": "text-r5a5101i",
           "x": 54,
           "y": 574,
           "w": 300,
@@ -7341,7 +8637,7 @@
           "valign": "top"
         },
         {
-          "id": "agf-b-heading",
+          "id": "text-23kf3nla",
           "x": 38,
           "y": 409,
           "w": 672,
@@ -7360,13 +8656,15 @@
             "color": "#faf9f5",
             "font-size": "34px"
           },
+          "morphId": null,
+          "lineageId": "agf-b-heading",
           "type": "text",
           "html": "<span style=\"font-size: 30px;\">(a) Test-time optimization</span>",
           "align": "left",
           "valign": "top"
         },
         {
-          "id": "agf-b-params-box",
+          "id": "shape-nki7kege",
           "x": 694,
           "y": 485,
           "w": 460,
@@ -7376,6 +8674,8 @@
           "opacity": 1,
           "class": [],
           "style": {},
+          "morphId": null,
+          "lineageId": "agf-b-params-box",
           "type": "shape",
           "shape": "rect",
           "fill": null,
@@ -7388,7 +8688,7 @@
           "arrowEnd": false
         },
         {
-          "id": "agf-b-params",
+          "id": "text-so7mouxg",
           "x": 714,
           "y": 512,
           "w": 420,
@@ -7407,13 +8707,15 @@
             "color": "#FFD166",
             "font-size": "28px"
           },
+          "morphId": null,
+          "lineageId": "agf-b-params",
           "type": "text",
           "html": "Parameters $\\theta$",
           "align": "center",
           "valign": "top"
         },
         {
-          "id": "agf-b-rep-output",
+          "id": "shape-k8h8tdwv",
           "x": 1184,
           "y": 533,
           "w": 260,
@@ -7423,6 +8725,8 @@
           "opacity": 1,
           "class": [],
           "style": {},
+          "morphId": null,
+          "lineageId": "agf-b-rep-output",
           "type": "shape",
           "shape": "path",
           "fill": null,
@@ -7439,7 +8743,7 @@
           "arrowSize": 10
         },
         {
-          "id": "agf-b-output",
+          "id": "text-3vhsrzsb",
           "x": 1484,
           "y": 512,
           "w": 330,
@@ -7458,13 +8762,15 @@
             "color": "#faf9f5",
             "font-size": "28px"
           },
+          "morphId": null,
+          "lineageId": "agf-b-output",
           "type": "text",
           "html": "Estimate $y$",
           "align": "left",
           "valign": "top"
         },
         {
-          "id": "agf-b-objective",
+          "id": "text-9aw9alom",
           "x": 624,
           "y": 593,
           "w": 600,
@@ -7483,13 +8789,15 @@
             "color": "#FFD166",
             "font-size": "24px"
           },
+          "morphId": null,
+          "lineageId": "agf-b-objective",
           "type": "text",
           "html": "minimize predefined $\\mathcal{L}(\\theta;x)$",
           "align": "center",
           "valign": "top"
         },
         {
-          "id": "text-u11s2a7a",
+          "id": "text-12dpdj0c",
           "x": 54,
           "y": 490,
           "w": 300,
@@ -7516,7 +8824,7 @@
           "valign": "top"
         },
         {
-          "id": "text-a9ymebvg",
+          "id": "text-691qfwrp",
           "x": 1244,
           "y": 475,
           "w": 160,
@@ -7546,7 +8854,7 @@
       "timeline": []
     },
     {
-      "id": "slide-clu3e9e8",
+      "id": "slide-6cpv199d",
       "name": "Agentic graphics: program synthesis copy",
       "background": {
         "color": "#282826",
@@ -7556,7 +8864,7 @@
       "morphFromPrevious": false,
       "elements": [
         {
-          "id": "text-rl4t3nc7",
+          "id": "text-c3rz3frm",
           "x": 42,
           "y": 369,
           "w": 443,
@@ -7583,7 +8891,7 @@
           "valign": "top"
         },
         {
-          "id": "shape-6357tuio",
+          "id": "shape-92u06s7b",
           "x": 398,
           "y": 493,
           "w": 270,
@@ -7611,7 +8919,7 @@
           "arrowSize": 10
         },
         {
-          "id": "shape-i31yy5dy",
+          "id": "shape-t0dm601h",
           "x": 698,
           "y": 445,
           "w": 460,
@@ -7635,7 +8943,7 @@
           "arrowEnd": false
         },
         {
-          "id": "text-jdo9ke1j",
+          "id": "text-cnthulzl",
           "x": 718,
           "y": 472,
           "w": 420,
@@ -7662,7 +8970,7 @@
           "valign": "top"
         },
         {
-          "id": "shape-jhzrfd48",
+          "id": "shape-f9uv4wxq",
           "x": 1188,
           "y": 493,
           "w": 260,
@@ -7690,7 +8998,7 @@
           "arrowSize": 10
         },
         {
-          "id": "text-o5yi6aiz",
+          "id": "text-y96q4z0k",
           "x": 1488,
           "y": 472,
           "w": 330,
@@ -7717,7 +9025,7 @@
           "valign": "top"
         },
         {
-          "id": "text-uvjc42jk",
+          "id": "text-6quab0xl",
           "x": 58,
           "y": 534,
           "w": 300,
@@ -7744,7 +9052,7 @@
           "valign": "top"
         },
         {
-          "id": "text-y4dz9jfp",
+          "id": "text-6zvhyi4z",
           "x": 58,
           "y": 450,
           "w": 300,
@@ -7774,7 +9082,7 @@
       "timeline": []
     },
     {
-      "id": "slide-pyp6m8t8",
+      "id": "slide-66e0pqon",
       "name": "Agentic graphics: program synthesis copy copy",
       "background": {
         "color": "#282826",
@@ -7784,7 +9092,7 @@
       "morphFromPrevious": false,
       "elements": [
         {
-          "id": "text-zvjtr1yq",
+          "id": "text-zpf7ipdy",
           "x": 41,
           "y": 318,
           "w": 1600,
@@ -7811,7 +9119,7 @@
           "valign": "top"
         },
         {
-          "id": "text-fyc38by6",
+          "id": "text-7s6zcd69",
           "x": 41,
           "y": 370,
           "w": 1750,
@@ -7838,7 +9146,7 @@
           "valign": "top"
         },
         {
-          "id": "text-dsdaxx0q",
+          "id": "text-hijf4blh",
           "x": 41,
           "y": 623,
           "w": 300,
@@ -7865,7 +9173,7 @@
           "valign": "top"
         },
         {
-          "id": "text-zhhlxfzd",
+          "id": "text-c9fjw134",
           "x": 41,
           "y": 714,
           "w": 300,
@@ -7892,7 +9200,7 @@
           "valign": "top"
         },
         {
-          "id": "shape-enk0jaqn",
+          "id": "shape-mtklf88v",
           "x": 341,
           "y": 677,
           "w": 42,
@@ -7920,7 +9228,7 @@
           "arrowSize": 10
         },
         {
-          "id": "shape-v6mx8wui",
+          "id": "shape-0a5f13ni",
           "x": 403,
           "y": 622,
           "w": 244,
@@ -7944,7 +9252,7 @@
           "arrowEnd": false
         },
         {
-          "id": "shape-53gw3ghd",
+          "id": "shape-1r67vj72",
           "x": 327,
           "y": 424,
           "w": 396,
@@ -7968,7 +9276,7 @@
           "arrowEnd": false
         },
         {
-          "id": "text-tympp7xw",
+          "id": "text-5my3her6",
           "x": 421,
           "y": 658,
           "w": 208,
@@ -7995,7 +9303,7 @@
           "valign": "top"
         },
         {
-          "id": "shape-9bl49yju",
+          "id": "shape-99274gz7",
           "x": 667,
           "y": 677,
           "w": 60,
@@ -8023,7 +9331,7 @@
           "arrowSize": 10
         },
         {
-          "id": "shape-zejoxcma",
+          "id": "shape-ddweg71i",
           "x": 525,
           "y": 586,
           "w": 1,
@@ -8051,7 +9359,7 @@
           "arrowSize": 10
         },
         {
-          "id": "text-at4kl870",
+          "id": "text-a49t4xk8",
           "x": 652,
           "y": 623,
           "w": 90,
@@ -8078,7 +9386,7 @@
           "valign": "top"
         },
         {
-          "id": "shape-7albjir0",
+          "id": "shape-lnxmr5f8",
           "x": 747,
           "y": 610,
           "w": 430,
@@ -8102,7 +9410,7 @@
           "arrowEnd": false
         },
         {
-          "id": "text-crcwaba1",
+          "id": "text-nwoodr8t",
           "x": 769,
           "y": 633,
           "w": 386,
@@ -8129,7 +9437,7 @@
           "valign": "top"
         },
         {
-          "id": "text-xv2899pw",
+          "id": "text-zx150tya",
           "x": 769,
           "y": 677,
           "w": 386,
@@ -8156,7 +9464,7 @@
           "valign": "top"
         },
         {
-          "id": "shape-iggswh3y",
+          "id": "shape-faofzkp4",
           "x": 1197,
           "y": 677,
           "w": 60,
@@ -8184,7 +9492,7 @@
           "arrowSize": 10
         },
         {
-          "id": "shape-nwnw85om",
+          "id": "shape-nmkxrkm5",
           "x": 1583,
           "y": 677,
           "w": 42,
@@ -8212,7 +9520,7 @@
           "arrowSize": 10
         },
         {
-          "id": "text-4m6bb6ra",
+          "id": "text-w4di4qv3",
           "x": 1180,
           "y": 623,
           "w": 98,
@@ -8239,7 +9547,7 @@
           "valign": "top"
         },
         {
-          "id": "shape-n8dn72hy",
+          "id": "shape-1tibt1w2",
           "x": 1287,
           "y": 622,
           "w": 286,
@@ -8263,7 +9571,7 @@
           "arrowEnd": false
         },
         {
-          "id": "text-0miyffxh",
+          "id": "text-oa7hphp9",
           "x": 1299,
           "y": 637,
           "w": 262,
@@ -8290,7 +9598,7 @@
           "valign": "top"
         },
         {
-          "id": "text-ztnce2e5",
+          "id": "text-qhtmg9tw",
           "x": 1299,
           "y": 683,
           "w": 262,
@@ -8317,7 +9625,7 @@
           "valign": "top"
         },
         {
-          "id": "shape-cy0xxmfr",
+          "id": "shape-ua1v45si",
           "x": 1430,
           "y": 752,
           "w": 1,
@@ -8345,7 +9653,7 @@
           "arrowSize": 10
         },
         {
-          "id": "text-eb1blkq3",
+          "id": "text-3ktbzc2j",
           "x": 1449,
           "y": 752,
           "w": 100,
@@ -8372,7 +9680,7 @@
           "valign": "top"
         },
         {
-          "id": "text-172f6vnj",
+          "id": "text-rl9uwk6e",
           "x": 1297,
           "y": 798,
           "w": 140,
@@ -8399,7 +9707,7 @@
           "valign": "top"
         },
         {
-          "id": "text-aiedqxm4",
+          "id": "text-u5wdwd7k",
           "x": 1447,
           "y": 798,
           "w": 100,
@@ -8426,7 +9734,7 @@
           "valign": "top"
         },
         {
-          "id": "shape-knmmqv7k",
+          "id": "shape-1gn6dbaf",
           "x": 605,
           "y": 752,
           "w": 672,
@@ -8454,7 +9762,7 @@
           "arrowSize": 10
         },
         {
-          "id": "text-qvrmozit",
+          "id": "text-1lop386s",
           "x": 347,
           "y": 434,
           "w": 356,
@@ -8481,7 +9789,7 @@
           "valign": "top"
         },
         {
-          "id": "text-2apocoqh",
+          "id": "text-ll5k3vpj",
           "x": 657,
           "y": 774,
           "w": 610,
@@ -8508,7 +9816,7 @@
           "valign": "top"
         },
         {
-          "id": "text-ujo8jyzm",
+          "id": "text-wlklc2b7",
           "x": 41,
           "y": 760,
           "w": 300,
@@ -8535,7 +9843,7 @@
           "valign": "top"
         },
         {
-          "id": "text-dr24pcrg",
+          "id": "text-riqmqo2n",
           "x": 1645,
           "y": 658,
           "w": 188,
