@@ -1,0 +1,34 @@
+{
+  "source": "gpt_proxy_geom/assets/Pug_Four_Edits.61b18d27.mp4",
+  "originalBytes": 5198911,
+  "recipe": {
+    "version": 2,
+    "codec": "libvpx-vp9",
+    "desktop": {
+      "edge": 1280,
+      "crf": 30
+    },
+    "mobile": {
+      "edge": 720,
+      "crf": 33
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "file": "71584d2d4b11e89b0cbc-desktop.webm",
+      "bytes": 1969427,
+      "width": 1200,
+      "height": 1200,
+      "duration": 14,
+      "retainedOriginal": false
+    },
+    "mobile": {
+      "file": "71584d2d4b11e89b0cbc-mobile.webm",
+      "bytes": 930851,
+      "width": 720,
+      "height": 720,
+      "duration": 14,
+      "retainedOriginal": false
+    }
+  }
+}

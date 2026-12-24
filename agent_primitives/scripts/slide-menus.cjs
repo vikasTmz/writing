@@ -86,11 +86,11 @@ function renderMenu(menu, root, escape, frameId) {
   }).join('');
   const frameAttributes = slide => `class="slide-frame" title="${escape(title(slide))}" data-slide-theme="${slide.theme}" style="--ratio:${slide.width}/${slide.height}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen`;
   const fallback = slide => `<iframe src="${escape(slide.src)}" ${frameAttributes(slide)}></iframe>`;
-  return `<div class="slide-menu" data-slide-menu-key="${escape(menu.key)}"${hasSecondary ? ` data-secondary-frame="${secondaryId}"` : ''} role="group" aria-label="${escape(menu.title)}" hidden>${buttons}</div>
-<div class="slide-viewers">
+  return `<div class="slide-viewers">
 <iframe id="${frameId}" ${frameAttributes(first)} hidden></iframe>
 ${hasSecondary ? `<iframe id="${secondaryId}" class="slide-frame" title="${escape(menu.title)}: lower viewer" loading="lazy" allow="autoplay; fullscreen" allowfullscreen hidden></iframe>` : ''}
 </div>
+<div class="slide-menu" data-slide-menu-key="${escape(menu.key)}"${hasSecondary ? ` data-secondary-frame="${secondaryId}"` : ''} role="group" aria-label="${escape(menu.title)}" hidden>${buttons}</div>
 <noscript><div class="slide-viewers">${fallback(first)}${first.secondary ? fallback(first.secondary) : ''}</div><p>${slides.map(slide => `<a href="${escape(slide.src)}">${escape(slide.label)}</a>${slide.secondary ? ` (<a href="${escape(slide.secondary.src)}">lower slide</a>)` : ''}`).join(' · ')}</p></noscript>`;
 }
 

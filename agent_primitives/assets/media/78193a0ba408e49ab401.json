@@ -1,0 +1,34 @@
+{
+  "source": "gpt_proxy_geom/assets/Pug_Unified_Rig_Orbit.2a591ec9.mp4",
+  "originalBytes": 27345870,
+  "recipe": {
+    "version": 2,
+    "codec": "libvpx-vp9",
+    "desktop": {
+      "edge": 1280,
+      "crf": 30
+    },
+    "mobile": {
+      "edge": 720,
+      "crf": 33
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "file": "78193a0ba408e49ab401-desktop.webm",
+      "bytes": 15416692,
+      "width": 1200,
+      "height": 1200,
+      "duration": 11.25,
+      "retainedOriginal": false
+    },
+    "mobile": {
+      "file": "78193a0ba408e49ab401-mobile.webm",
+      "bytes": 6058796,
+      "width": 720,
+      "height": 720,
+      "duration": 11.25,
+      "retainedOriginal": false
+    }
+  }
+}

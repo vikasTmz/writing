@@ -9,6 +9,15 @@ The blue accent identifies the agent and program search. Gold identifies optimiz
 Sources: sections/01-introduction.md and sections/02-formulation.md of this blog, as read December 6, 2026. Cho et al., Agentic Geometric Perception, Figure 2 and related work: https://arxiv.org/pdf/2612.06322 . The paper searches over inference procedures; this adaptation focuses on synthesizing scene representations and edit controls.
 All text, formulas, boxes and connectors are native DeckWerk objects. No web component or flattened figure image.
 
+Related-work references (verified 2026-12-11). Dates use the conference/journal publication year when verified, otherwise the preprint year. Full sources:
+- NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis. B. Mildenhall et al. (2020). https://www.matthewtancik.com/nerf
+- Multiview Neural Surface Reconstruction by Disentangling Geometry and Appearance. L. Yariv et al. (2020). https://lioryariv.github.io/idr/
+- NeuS: Learning Neural Implicit Surfaces by Volume Rendering for Multi-view Reconstruction. P. Wang et al. (2021). https://arxiv.org/abs/2106.10689
+- Instant Neural Graphics Primitives with a Multiresolution Hash Encoding. T. Müller et al. (2022). https://nvlabs.github.io/instant-ngp/
+- DreamFusion: Text-to-3D using 2D Diffusion. B. Poole et al. (2023). https://openreview.net/forum?id=FjNys5c7VyY
+- 3D Gaussian Splatting for Real-Time Radiance Field Rendering. B. Kerbl et al. (2023). https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/
+These methods fit scene-specific parameters at test time. Instant-NGP is an accelerated representation/encoding framework; its NeRF use fits each scene. 3D Gaussian Splatting also changes primitive count through density control. DreamFusion uses a learned diffusion prior within scene optimization.
+
 ---
 
 ## 2 · Agentic graphics: program synthesis copy
@@ -21,6 +30,15 @@ Panel (c): the coding agent searches over the executable scene program Gamma. C 
 The blue accent identifies the agent and program search. Gold identifies optimized parameters in the fixed-representation baseline. Teal identifies desired edits, editable output, and evaluation feedback. These meanings are always accompanied by text.
 Sources: sections/01-introduction.md and sections/02-formulation.md of this blog, as read December 6, 2026. Cho et al., Agentic Geometric Perception, Figure 2 and related work: https://arxiv.org/pdf/2612.06322 . The paper searches over inference procedures; this adaptation focuses on synthesizing scene representations and edit controls.
 All text, formulas, boxes and connectors are native DeckWerk objects. No web component or flattened figure image.
+
+Related-work references (verified 2026-12-11). Dates use the conference/journal publication year when verified, otherwise the preprint year. Full sources:
+- pixelNeRF: Neural Radiance Fields from One or Few Images. A. Yu et al. (2021). https://alexyu.net/pixelnerf/
+- LRM: Large Reconstruction Model for Single Image to 3D. Y. Hong et al. (2024). https://arxiv.org/abs/2311.04400
+- DUSt3R: Geometric 3D Vision Made Easy. S. Wang et al. (2024). https://europe.naverlabs.com/research/publications/dust3r-geometric-3d-vision-made-easy/
+- VGGT: Visual Geometry Grounded Transformer. J. Wang et al. (2025). https://vgg-t.github.io/
+- Structured 3D Latents for Scalable and Versatile 3D Generation. J. Xiang et al. (2025). https://openaccess.thecvf.com/content/CVPR2025/papers/Xiang_Structured_3D_Latents_for_Scalable_and_Versatile_3D_Generation_CVPR_2025_paper.pdf
+- TripoSG: High-Fidelity 3D Shape Synthesis using Large-Scale Rectified Flow Models. Y. Li et al. (2025). https://arxiv.org/abs/2502.06608
+Scope of the feed-forward comparison: DUSt3R predicts pairwise pointmaps with a feed-forward network, while its multi-view pipeline also uses global alignment optimization. TRELLIS and TripoSG use iterative generative sampling, not a single neural-network pass; they are examples of pretrained generative inference without per-instance gradient-based scene fitting.
 
 ---
 
@@ -37,35 +55,55 @@ All text, formulas, boxes and connectors are native DeckWerk objects. No web com
 
 ---
 
-## Slide 4
-<!-- slide: slide-8qx4ipie -->
+## 4 · 4DCodeBench: Watch one task
+<!-- slide: slide-xdna6okr -->
+
+4DCodeBench: Watch one task. Original interactive presentation by the 4DCodeBench authors: https://4dcodebench.com/demo-pasta/index.html . Project: https://4dcodebench.com/ . Retrieved December 11, 2026. This is an attributed local copy of their demo, not a result of this blog project.
+
+Press Play in presentation mode. Pause, Restart and timeline scrubbing are retained. Playback pauses when leaving the slide. Local videos, posters and fonts are bundled for offline use. The interface has a dark-theme adaptation; original video pixels are unchanged.
+
+Editable web source: assets/web/4dcodebench-pasta-dark.html. Assets, upstream source and adaptation details: assets/web/4dcodebench-pasta/. Use slide-agent web replace to update the staged web component after editing the source.
 
 ---
 
 ## Slide 5
-<!-- slide: slide-a3dkyzrz -->
+<!-- slide: slide-rmhsrddg -->
 
-Layout revision: preserves template slide 12's reference column at left and right-hand construction sequence, with four independent primitive blocks. No shared equation crosses primitive boundaries. Read (a) tube and (b) bone components in the lower row, (c) vertebral assembly at upper right, and (d) full tail at upper left. Source wireframe is rolled 65 degrees in the slide solely to use the reference column; its aspect ratio and source geometry are unchanged. All images, text, equations and arrows remain separately editable.
-The tube equation is specialized to the actual circular profile shown in slide 1 (Tube ellipticity=1, Tube asymmetry=0). r0 denotes the chosen taper multiplied by the current Tube radius scalar. The general asymmetric/elliptical tube definition remains in the earlier detailed notes; no claim is made that arbitrary profile controls leave it circular. c_lambda derives from the fitted c0 under the pose/length graph. Bone formulas suppress the longitudinal argument s, and c_k includes the chosen bend profile at the current shape-control setting. Normal frames are derived, not separately fitted. Bar X means lateral sweep plus end caps. V_i is an assembly of overlapping surfaces, not a Boolean fusion. D_ik incorporates the authored regional size table and current radius/size controls. R_i is the station orientation, and u_i comes from the authored station remapping. Numerical fitting provenance remains unchanged.
-TAIL PROXY BREAKDOWN, adapted from slide 12 rather than forcing the skull-specific construction stages.
-Identity: slide 1 references assets/trex_tail_edits.61353ebc.webm, whose SHA-256 matches tail_proxy_v2/edit_video/trex_tail_edits.webm. Illustration geometry was extracted from tail_proxy_v2/edit_video/trex_tail_edits.blend at frame 25, the revealed rest pose. Length=1, pose controls=0, Tube radius=.48, Vertebra size=1, all component shape defaults=1, Tube ellipticity=1 and Tube asymmetry=0. The source scene is not saved or modified. Input view retains 57,876 original tail-region scan triangles; cropping occurs only on an illustration copy without decimation/remeshing. Scan and final-tail renders use the same orthographic view and bounds. Component colors and exploded translations are explanatory presentation choices.
-GEOMETRY. There is one continuously swept guide tube plus N repeated vertebral assemblies. Each vertebra uses nine independently capped sweep pieces: centrum 1; neural arch left/right plus dorsal spine 3; transverse processes 2; chevron branches 2 plus stem 1. Four groups share anatomical scale fields. At rest N=36, hence 324 capped bone pieces plus one tube. This is overlapping geometry, not a watertight Boolean union. X in the shared equation parameterizes the lateral surface; bar X_k includes caps. X_0 in the assembly equation denotes the capped tube surface. The union is a set/assembly of these surfaces, not a Blender Boolean modifier.
-SWEEP EQUATION. For bones, the centerline and radii are piecewise cubic Hermite interpolants of compact authored knot tables. c includes the authored bend profile multiplied by its UI control. h(s)=Bone asymmetry times the authored third-harmonic amplitude. w(s)=Centrum waist times the authored waist profile (zero on non-centrum pieces). Frames are recomputed from the deformed tangent and a chosen nonparallel reference vector. For the tube, c=c_lambda is the posed and length-normalized fitted curve; a=r_prior times Tube radius; b=a times [1+(Tube ellipticity-1)(1-s/2)], h=Tube asymmetry times (1-s), w=0. At the displayed rest pose the tube is circular: a=b, h=w=0. The two profiles therefore use the same sweep vocabulary but different parameter priors and frames. Bone grids have 25x32 samples per piece; tube grid 257x32 plus caps. Coordinates s and theta are evaluation parameters, not learned quantities; the tube's curve sampling is normalized arc length, while component s need not be arc length.
-PLACEMENT. T_ik maps component k at station i into the shared curve frame: c_lambda(u_i) is the attachment, R_i aligns X to tangent with a world-up dorsal rule, and D_ik is the component-specific anatomical diagonal scale, with edits. There is no rotation-minimizing frame claim. Tube radius rescales the two transverse dimensions relative to .48 while keeping longitudinal extent and anchors fixed; Vertebra size applies independently. u_i comes from the authored nonuniform rest station remapping. N(L)=max(4,round(36L)); L is the Length UI value. The assembly diagram suppresses the common rigid world transform/root translation.
-POSE. In root-relative coordinates the inherited posed curve adds (B*s^2+W*s*sin(pi*s))*side + (D*s^2+A*s*sin(pi*s))*up to rest c0, then scales uniformly about the root so arc length equals L*rest_length. B,D,W,A are Side bend, Lift/droop, Side wave and Arch. Thus edits reevaluate the node graph, not refit a spline to new scan data.
-PROVENANCE. Gold c0 denotes the numerically fitted rest centerline: selected centrum cross-section samples, bounded/filtered using manually selected source-view seeds, followed by smoothing splines. It is a fit under authored region/seed/smoothing assumptions. The tube taper, nonuniform station list and regional size table are explicit authored source-guided choices in tail_proxy/scripts/build_scene.py; they are not newly optimized in v2. All v2 bone centerline/radius/harmonic Hermite tables are authored, including waist and bend priors. No new reconstruction-loss optimization occurred in v2. D_ik is derived from these size priors and current controls, so it remains neutral in the placement formula. Blue constants 36 and 4 are authored station-count choices; L is a UI input. Normal frames are derived from the relevant tangent rule. A more expressive profile does not by itself establish smaller scan error.
-Sources: tail_proxy/scripts/fit_tail.py; tail_proxy/scripts/build_scene.py; tail_proxy_v2/scripts/build_scene.py; tail_proxy_v2/scripts/radius_coupling.py; tail_proxy_v2/diagnostics/sweep_profiles.json; tail_proxy_v2/edit_video/animation_samples.json. Editable illustration scene and render/build scripts: tail_proxy_v2/slide2_breakdown/. Source scan: Tyrannosaurus Rex skeleton by Rigsters, CC BY 4.0, https://sketchfab.com/3d-models/tyrannosaurus-rex-skeleton-77e21c4e5d65468bbe11780ae0557b95 .
+The input video is the original scan light-orbit video. The three wireframe views show original scan triangles: a skull close-up, a short tail segment, and a crop around a femur. Rendering changes the display material only. Crops select existing faces without decimation, subdivision or remeshing. Source geometry and rendering scripts are stored in slide5_mesh_task. The task is to improve the reconstruction/parsimony tradeoff while retaining meaningful editability; these are goals, not a claim of achieving exact reconstruction. Expressivity refers here to the ability of the chosen primitives and procedures to capture the scan’s shape.
 
 ---
 
 ## Slide 6
+<!-- slide: slide-ll97u31u -->
+
+Modeling vocabulary from Section 3 of editable_mesh_decomposition_agent_guide.md. These are illustrative examples, not a mutually exclusive taxonomy and not reconstructions of the T-Rex.
+Analytic solids: the shown boundary is an ellipsoid with semiaxes a_i > 0. The inequality defines its occupied solid.
+Superquadrics: the shown p=4 surface is the symmetric-exponent superellipsoid subfamily. A general superellipsoid allows independent latitude/longitude exponents; the compact equation deliberately illustrates one subfamily. p>0, a_i>0. p=2 gives the ellipsoid.
+Profile sweep: s follows the centerline c, u traverses a planar profile p=(a,b,0), and R(s) is an orthonormal moving frame. The example has variable radius and an asymmetric profile. Rose rings show section curves and the centerline. It is a profile sweep, not the union of a moving 3D solid.
+Ribbon: u is in [-1,1], w(s)>0 is half-width, and b(s) is the transverse unit direction. c(s) is the centerline. The visual is an unthickened ruled ribbon surface. Gold marks the centerline; transverse segments show width.
+Spline surface: P_ij are a control net, N_i and N_j are one-dimensional basis functions. The visual is a bicubic Bezier patch (the single-span clamped cubic B-spline case), with Bernstein basis on [0,1]. Gold points and segments are its actual 4x4 control net. White curves are parameter isocurves. The control net need not lie on the surface.
+Implicit models: f is a scalar field and S its zero level set. The shown metaball surface comes from blended compact radial fields, with threshold absorbed into f. It is not assumed that f is a signed distance function.
+CSG: the image demonstrates solid difference C=A\B using a block and a cylindrical cutter. The translucent rose cylinder shows B, and the hole belongs to the resulting A\B. Union and intersection are other operations in this family. Blender evaluates the Boolean on discretized meshes.
+Deformation: D_theta maps reference positions to new positions. The visual uses a constant-curvature bend of a block; the pale wire block beside it is the original shape. Theta controls the bend. A deformation operator is not compression by itself; the base must be counted.
+Procedural repetition: P is one shared prototype; T_k specifies each placement, rotation and optional scale. The example places nine copies along a curve with a taper. The displayed union is a set-theoretic assembly, not necessarily a welded Boolean output.
+Parametric curves/surfaces: gamma:I->R^3 maps one scalar parameter to a space curve; S:U->R^3 maps a two-dimensional domain U subset R^2 to a surface. The illustration shows a helix and a partial torus with two families of isoparametric curves. This umbrella class includes many preceding families.
+All visuals are headless Cycles GPU renders from editable procedural Blender geometry. Source: modeling_vocabulary/scripts/render_examples.py; scene: modeling_vocabulary/modeling_vocabulary.blend. Equations and explanation text remain native editable DeckWerk elements.
+
+---
+
+## Slide 7
 <!-- slide: slide-104 -->
 
 One combined full-skull edit video. The mandible and upper-skull control sequences run concurrently. Five mandible stages and six upper-skull stages each move rest to minimum to maximum to rest over four seconds. The mandible rests during the final upper-skull stage. Mirror edits remain enabled for the mandible. The full original fossil scan is present, with no segmentation, cropping of geometry, decimation or mesh changes. A wider fixed camera shows the skull and nearby neck, ribs, shoulders and parts of the legs. Scan alpha fades from 1 to 0.05 over 1.5 seconds, followed by a one-frame proxy reveal. The model and two slider videos share a 26-second, 416-frame loop at 16 fps and the full-skull-edits sync group. Slider samples are identical to the keyed Blender values. Source scene: full_skull_proxy/scene/trex_full_skull_proxy.blend, unchanged. Animation scene, scripts, samples and validation: full_skull_proxy/combined_edit_video/. Source scan: Tyrannosaurus Rex skeleton by Rigsters, CC BY 4.0, https://sketchfab.com/3d-models/tyrannosaurus-rex-skeleton-77e21c4e5d65468bbe11780ae0557b95 .
 
 ---
 
-## Slide 7
+## Slide 8
+<!-- slide: slide-8qx4ipie -->
+
+---
+
+## Slide 9
 <!-- slide: slide-16dcug5y -->
 
 Added the existing headless render of one actual upper tooth proxy beside the tooth equations. The illustration shows the fitted crown surface, sampled elliptical sections, and its curved centerline. The source is the tallest stored upper crown from Skull Controls in full_skull_proxy/scene/trex_full_skull_proxy.blend. Render source: full_skull_proxy/slide4/scripts/render_primitives.py; asset: assets/skull_primitives_tooth_sweep.png. It is a separate editable image object; no source geometry was modified.
@@ -83,12 +121,28 @@ Upper-skull visual construction only. Read the top row left to right, follow the
 
 ---
 
-## Slide 8
+## Slide 10
+<!-- slide: slide-a3dkyzrz -->
+
+Layout revision: preserves template slide 12's reference column at left and right-hand construction sequence, with four independent primitive blocks. No shared equation crosses primitive boundaries. Read (a) tube and (b) bone components in the lower row, (c) vertebral assembly at upper right, and (d) full tail at upper left. Source wireframe is rolled 65 degrees in the slide solely to use the reference column; its aspect ratio and source geometry are unchanged. All images, text, equations and arrows remain separately editable.
+The tube equation is specialized to the actual circular profile shown in slide 1 (Tube ellipticity=1, Tube asymmetry=0). r0 denotes the chosen taper multiplied by the current Tube radius scalar. The general asymmetric/elliptical tube definition remains in the earlier detailed notes; no claim is made that arbitrary profile controls leave it circular. c_lambda derives from the fitted c0 under the pose/length graph. Bone formulas suppress the longitudinal argument s, and c_k includes the chosen bend profile at the current shape-control setting. Normal frames are derived, not separately fitted. Bar X means lateral sweep plus end caps. V_i is an assembly of overlapping surfaces, not a Boolean fusion. D_ik incorporates the authored regional size table and current radius/size controls. R_i is the station orientation, and u_i comes from the authored station remapping. Numerical fitting provenance remains unchanged.
+TAIL PROXY BREAKDOWN, adapted from slide 12 rather than forcing the skull-specific construction stages.
+Identity: slide 1 references assets/trex_tail_edits.61353ebc.webm, whose SHA-256 matches tail_proxy_v2/edit_video/trex_tail_edits.webm. Illustration geometry was extracted from tail_proxy_v2/edit_video/trex_tail_edits.blend at frame 25, the revealed rest pose. Length=1, pose controls=0, Tube radius=.48, Vertebra size=1, all component shape defaults=1, Tube ellipticity=1 and Tube asymmetry=0. The source scene is not saved or modified. Input view retains 57,876 original tail-region scan triangles; cropping occurs only on an illustration copy without decimation/remeshing. Scan and final-tail renders use the same orthographic view and bounds. Component colors and exploded translations are explanatory presentation choices.
+GEOMETRY. There is one continuously swept guide tube plus N repeated vertebral assemblies. Each vertebra uses nine independently capped sweep pieces: centrum 1; neural arch left/right plus dorsal spine 3; transverse processes 2; chevron branches 2 plus stem 1. Four groups share anatomical scale fields. At rest N=36, hence 324 capped bone pieces plus one tube. This is overlapping geometry, not a watertight Boolean union. X in the shared equation parameterizes the lateral surface; bar X_k includes caps. X_0 in the assembly equation denotes the capped tube surface. The union is a set/assembly of these surfaces, not a Blender Boolean modifier.
+SWEEP EQUATION. For bones, the centerline and radii are piecewise cubic Hermite interpolants of compact authored knot tables. c includes the authored bend profile multiplied by its UI control. h(s)=Bone asymmetry times the authored third-harmonic amplitude. w(s)=Centrum waist times the authored waist profile (zero on non-centrum pieces). Frames are recomputed from the deformed tangent and a chosen nonparallel reference vector. For the tube, c=c_lambda is the posed and length-normalized fitted curve; a=r_prior times Tube radius; b=a times [1+(Tube ellipticity-1)(1-s/2)], h=Tube asymmetry times (1-s), w=0. At the displayed rest pose the tube is circular: a=b, h=w=0. The two profiles therefore use the same sweep vocabulary but different parameter priors and frames. Bone grids have 25x32 samples per piece; tube grid 257x32 plus caps. Coordinates s and theta are evaluation parameters, not learned quantities; the tube's curve sampling is normalized arc length, while component s need not be arc length.
+PLACEMENT. T_ik maps component k at station i into the shared curve frame: c_lambda(u_i) is the attachment, R_i aligns X to tangent with a world-up dorsal rule, and D_ik is the component-specific anatomical diagonal scale, with edits. There is no rotation-minimizing frame claim. Tube radius rescales the two transverse dimensions relative to .48 while keeping longitudinal extent and anchors fixed; Vertebra size applies independently. u_i comes from the authored nonuniform rest station remapping. N(L)=max(4,round(36L)); L is the Length UI value. The assembly diagram suppresses the common rigid world transform/root translation.
+POSE. In root-relative coordinates the inherited posed curve adds (B*s^2+W*s*sin(pi*s))*side + (D*s^2+A*s*sin(pi*s))*up to rest c0, then scales uniformly about the root so arc length equals L*rest_length. B,D,W,A are Side bend, Lift/droop, Side wave and Arch. Thus edits reevaluate the node graph, not refit a spline to new scan data.
+PROVENANCE. Gold c0 denotes the numerically fitted rest centerline: selected centrum cross-section samples, bounded/filtered using manually selected source-view seeds, followed by smoothing splines. It is a fit under authored region/seed/smoothing assumptions. The tube taper, nonuniform station list and regional size table are explicit authored source-guided choices in tail_proxy/scripts/build_scene.py; they are not newly optimized in v2. All v2 bone centerline/radius/harmonic Hermite tables are authored, including waist and bend priors. No new reconstruction-loss optimization occurred in v2. D_ik is derived from these size priors and current controls, so it remains neutral in the placement formula. Blue constants 36 and 4 are authored station-count choices; L is a UI input. Normal frames are derived from the relevant tangent rule. A more expressive profile does not by itself establish smaller scan error.
+Sources: tail_proxy/scripts/fit_tail.py; tail_proxy/scripts/build_scene.py; tail_proxy_v2/scripts/build_scene.py; tail_proxy_v2/scripts/radius_coupling.py; tail_proxy_v2/diagnostics/sweep_profiles.json; tail_proxy_v2/edit_video/animation_samples.json. Editable illustration scene and render/build scripts: tail_proxy_v2/slide2_breakdown/. Source scan: Tyrannosaurus Rex skeleton by Rigsters, CC BY 4.0, https://sketchfab.com/3d-models/tyrannosaurus-rex-skeleton-77e21c4e5d65468bbe11780ae0557b95 .
+
+---
+
+## Slide 11
 <!-- slide: slide-90 -->
 
 ---
 
-## Slide 9
+## Slide 12
 <!-- slide: slide-khij9xxi -->
 
 Notes
@@ -112,12 +166,12 @@ Left panel: walk. Right panel: run. Both show the actual leg_proxy_v3 rig at hal
 
 ---
 
-## Slide 10
+## Slide 13
 <!-- slide: slide-9itsdizd -->
 
 ---
 
-## Slide 11
+## Slide 14
 <!-- slide: slide-1jccacdx -->
 
 Front bumper cover. The coordinate u runs across the nose and v runs down the cover. A curved patch wraps across the nose and bulges outward through its middle. The Impact shape key scales a prescribed displacement field. The lower edge ripples and the front corner folds back. Each face has a break threshold bᵢ. Lower faces generally drop out first, exposing the separate beam. The top strip and outer ends have thresholds above the slider maximum. Source: body_model/scripts/build.py, bumper and endpt.
@@ -137,39 +191,44 @@ Sources: body_model/scripts/build.py (deck, mesh, glazing, bumper), details.py (
 
 ---
 
-## Slide 12
+## Slide 15
 <!-- slide: slide-wl4jec1e -->
 
 ---
 
-## Slide 13
-<!-- slide: slide-4av4j8su -->
+## Slide 16
+<!-- slide: slide-x22btdia -->
 
 ---
 
-## Slide 14
+## 17 · OLD STUFF
+<!-- slide: slide-6dzv96oc -->
+
+---
+
+## Slide 18
 <!-- slide: slide-r4ovt0fa -->
 
 Radius: default 0.14766194, minimum 0.100, maximum 0.170. Zero edit means the scan-aligned default. Scan alpha fades 1 to 0.05 in 1.5 seconds, followed by a one-frame proxy reveal and a five-second radius sweep. Native bone lengths, shoulder anchor and five sphere contacts are preserved. Source scan: Löwe by noe-3d.at, Sketchfab, CC-BY-NC-4.0. https://sketchfab.com/3d-models/lowe-4afeca000f444619ad581a30aa4fd17e ; https://creativecommons.org/licenses/by-nc/4.0/
 
 ---
 
-## Slide 15
+## Slide 19
 <!-- slide: slide-f4eaxfli -->
 
 ---
 
-## Slide 16
+## Slide 20
 <!-- slide: slide-0wefw680 -->
 
 ---
 
-## Slide 17
+## Slide 21
 <!-- slide: slide-vt01e3w4 -->
 
 ---
 
-## Slide 18
+## Slide 22
 <!-- slide: slide-242 -->
 
 REUSABLE GEOMETRIC BREAKDOWN TEMPLATE
@@ -181,7 +240,7 @@ Reference: slide 4 of this DeckWerk project, as inspected on 2026-12-06. Its fit
 
 ---
 
-## 19 · Agentic graphics: program synthesis
+## 23 · Agentic graphics: program synthesis
 <!-- slide: slide-ozf17ys8 -->
 
 Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.
@@ -194,7 +253,7 @@ All text, formulas, boxes and connectors are native DeckWerk objects. No web com
 
 ---
 
-## 20 · Agentic graphics: program synthesis copy
+## 24 · Agentic graphics: program synthesis copy
 <!-- slide: slide-6cpv199d -->
 
 Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.
@@ -207,13 +266,14 @@ All text, formulas, boxes and connectors are native DeckWerk objects. No web com
 
 ---
 
-## 21 · Agentic graphics: program synthesis copy copy
+## 25 · Synthesizing editable scene programs
 <!-- slide: slide-66e0pqon -->
 
 Agentic graphics-program synthesis. Conceptual comparison adapted for the blog, not a measured performance comparison.
 Panel (a): a feed-forward model with trained weights phi predicts a scene in its prescribed output family.
 Panel (b): theta is optimized under a fixed scene representation B and prescribed objective L. G denotes the target observations. This is a fixed-representation baseline, not a claim that every optimization method has immutable topology or structure.
 Panel (c): the coding agent searches over the executable scene program Gamma. C executes it to yield B_Gamma. Views I_Gamma = R(B_Gamma), execution diagnostics, and edit checks inform revisions. Desired edits condition construction of the representation. The program and the editable scene are deliverables. Numerical fitting can occur within this agentic process. The diagram is conceptual and does not claim that any particular automated edit metric or loss is implemented.
+The agent can change the representation and the fitting method as well as the parameter values. In the running dog example, comparing renders with the source video tests fidelity. Moving the paw controls and checking for sliding or collapsed joints tests whether the model works under new poses. If the shape fails during a stride, the agent can revise the surface construction or the rig. Complexity includes the number of parts and controls needed for the intended edits.
 The blue accent identifies the agent and program search. Gold identifies optimized parameters in the fixed-representation baseline. Teal identifies desired edits, editable output, and evaluation feedback. These meanings are always accompanied by text.
 Sources: sections/01-introduction.md and sections/02-formulation.md of this blog, as read December 6, 2026. Cho et al., Agentic Geometric Perception, Figure 2 and related work: https://arxiv.org/pdf/2612.06322 . The paper searches over inference procedures; this adaptation focuses on synthesizing scene representations and edit controls.
 All text, formulas, boxes and connectors are native DeckWerk objects. No web component or flattened figure image.

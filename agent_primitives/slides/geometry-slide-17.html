@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Describe the intent of this save for DeckWerk History; leave empty for an automatic change summary. -->
+<meta name="deckwerk-change-label" content="">
+<!-- slide-editor-scope:%5B%22slide-x22btdia%22%5D -->
+<!--
+  This file governs exactly the slides listed in the marker above, and saving
+  it is what changes them:
+
+    * editing inside a section that has a data-slide-id - REPLACES that slide
+    * adding a section with class "slide" and no data-slide-id - ADDS a slide
+    * removing a section that was exported here - DELETES that slide
+    * reordering exported sections - MOVES those slides in the deck, among
+      the places they hold now (slides exported from far apart stay apart)
+    * a new section lands right after the slide of the section before it
+
+  Each section also carries what is not drawn on the slide: data-skipped,
+  its speaker notes in an aside of class "notes", and - when the objects'
+  data-build attributes cannot say it all - its timeline as JSON in a
+  script of type application/deckwerk-timeline.
+
+  This section list is the structural editing API. Do not search for delete,
+  move or reorder commands or transaction operations; edit this file and save
+  it (or apply this same file with slide-agent apply).
+
+  To add slides, do not copy this file: the copy inherits the scope above and
+  saving it would delete these slides. Run `slide-agent new` for a blank
+  authoring page, which appends whatever sections you put in it.
+-->
+<title>slide-x22btdia</title>
+<base href="../gpt_proxy_geom/">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { width: 1920px; }
+  section.slide, [data-slide-id] {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  /* A section's speaker notes ride inside it but are not on the slide. */
+  section.slide > aside.notes, [data-slide-id] > aside.notes { display: none; }
+  /* Compiled geometry is measured from each object's border box, and the
+     player uses the same model. Keep exported native objects on that model so
+     preserving padding or borders does not make them grow on the next render. */
+  [data-element-id] { box-sizing: border-box; }
+  /* A deck object's box is its geometry: a margin a theme class gives it
+     would place it somewhere its numbers do not say, and the next save would
+     store that place and the player add the margin again — drifting the
+     object by the margin on every round trip. The player resets it too. */
+  [data-element-id] { margin: 0 !important; }
+  /* Sensible defaults so bare markup does not arrive with browser margins
+     baked into its measured geometry. */
+  h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote { margin: 0; }
+  /* No max-width: a picture that bleeds past the canvas edge is a real design,
+     and clamping it to the slide silently resizes the object. The slide clips
+     what overflows, which is what the player does too. */
+  img, video { display: block; }
+
+  pre[data-element="code"] {
+    margin: 0; box-sizing: border-box; overflow: hidden; white-space: pre;
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 28px;
+    line-height: 1.5; tab-size: 4;
+    padding: 0.75em 1em;
+  }
+  pre[data-element="code"] > code { font: inherit; }
+</style>
+<style>/*
+ * The semantic type fallback, split out from the structural styles.
+ *
+ * A deck's own theme.css loads after this and overrides it. Imported decks
+ * often only style `.kn-text`; without these defaults, title and body content
+ * added later would render at the browser default 16px.
+ *
+ * This lives in its own file because two things need it and only one of them
+ * wants the rest of player.css: the player, and the HTML slide compiler, which
+ * must reproduce the deck's typography exactly while *not* inheriting the
+ * absolute positioning the player applies. If these rules were duplicated, a
+ * compiled slide would measure one size and render at another.
+ */
+
+.element-text { font-size: 48px; line-height: 1.28; }
+.role-title { font-size: 92px; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
+.role-heading { font-size: 58px; font-weight: 600; line-height: 1.15; }
+.role-body { font-size: 48px; line-height: 1.3; }
+.role-caption { font-size: 30px; line-height: 1.3; }
+
+/*
+ * Text rules that are presentation, not positioning.
+ *
+ * They live here rather than in player.css because two DOMs need them: the
+ * player's (`.text-body` inside an element wrapper) and the HTML export's,
+ * where the element *is* the text box and carries `data-valign`. A rule that
+ * only knew about the first is why an exported file showed the literal word
+ * "Text" for every empty imported Keynote box, and broke lines where the
+ * player would not.
+ */
+.text-body {
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Auto-fit has a 6px readability floor. Pathologically long unbroken content
+   is clipped at that floor rather than painting over neighbouring objects. */
+.element-text[data-auto-fit="true"] .text-body,
+.element-text[data-autofit="true"] .text-body,
+.element-text[data-no-wrap="true"] .text-body,
+.element-text[data-nowrap="true"] .text-body { overflow: hidden; }
+
+/* No-wrap boxes break lines only where the author wrote a break; the auto-fit
+   shrink (which no-wrap implies) compresses overlong lines instead. */
+.element-text[data-no-wrap="true"] .text-body,
+.element-text[data-nowrap="true"] .text-body {
+  white-space: pre;
+  word-break: normal;
+}
+
+/* A box sized to its text never soft-wraps: its width is the widest line.
+   Nothing clips either, so a renderer whose metrics differ by a hair spills a
+   sliver past the edge instead of hiding the last glyph. */
+.element-text[data-auto-size="true"] .text-body {
+  white-space: pre;
+  word-break: normal;
+  overflow: visible;
+}
+
+/* Empty imported Keynote text boxes are authoring affordances, not slide
+   content. The editor makes them faintly visible again; presentations, web
+   exports and authoring files must never show a literal "Text" placeholder. */
+.element.placeholder .text-body {
+  visibility: hidden;
+}
+
+/* Import gaps are meant to be conspicuous: a placeholder you can see is a
+   placeholder you will fix. */
+.element-unsupported,
+[data-element="unsupported"] {
+  border: 2px dashed #e0463c;
+  background: rgb(224 70 60 / 8%);
+}
+
+.unsupported-body,
+[data-element="unsupported"] {
+  box-sizing: border-box;
+  padding: 8px;
+  overflow: hidden;
+  color: #e0463c;
+  font: 500 20px/1.3 ui-monospace, monospace;
+}
+
+/* @authoring-lists begin
+ *
+ * Everything from here to the matching end marker is how a list draws, and
+ * the HTML authoring page applies the very same rules to the bare lists an
+ * author writes (`authoringListCss` in shared/htmlSlides.ts rescopes them):
+ * a list the compile measured without them was baked a dozen pixels short
+ * per item, and drew past its box in the player. Keep list rules inside.
+ */
+
+/* Bulleted lists inside text elements. theme.css can restyle the markers. */
+/* No text-align of its own: a list follows the element's alignment like any
+   other block, so centring a bulleted text element actually centres it. */
+.text-body :is(ul, ol) {
+  margin: 0;
+  /* Markers sit flush with the text box: no inset on the list itself. */
+  padding-left: 0;
+}
+
+/*
+ * The marker is laid out inside the item and the item hangs its wrapped
+ * lines: the bullet (or number) starts at the box edge with no whitespace
+ * before it, while continuation lines line up under the first line's text.
+ *
+ * The item paints that marker itself, because the hanging indent has to be
+ * the marker's width and nothing else, and a native marker's width is not a
+ * number CSS can ask for. It was an em-relative guess — 1.4em, against
+ * Chromium's real 1.32em for a disc in Helvetica Neue, 1.29em in a monospace,
+ * and 0.61em for the nested dash — so every line after the first, wrapped or
+ * after a hard break, started a few pixels right of the line above it, and
+ * half an em right of it under a dash. An inline-block of a width we choose
+ * closes that gap by construction: the marker box *is* the indent.
+ */
+.text-body li {
+  margin: 0.15em 0;
+  list-style-position: inside;
+  list-style-type: none;
+  padding-left: 1.4em;
+}
+
+/* Suppressed, not removed. `list-style-type` stays the way an author or an
+   import asks for one of the browser's own markers (see below), and engines
+   without `::marker` content still honour the `list-style-type: none` above. */
+.text-body li::marker {
+  content: '';
+}
+
+/*
+ * The marker box. Its width is the item's hanging indent — keep the two in
+ * step — and the item's own hanging indent must not shift what it draws.
+ *
+ * The indent is hung by the marker rather than by a negative `text-indent` on
+ * the item. The marker is laid out at the start of the line, painted one
+ * indent to the left of where it sits, and gives that indent back as advance,
+ * so the text after it still lands at the content edge. Relative offsets and
+ * negative margins move what is painted and what follows, never the line box
+ * itself, so all of this comes out where a hanging indent put it.
+ *
+ * The reason to hang it this way is the caret. An item holding nothing but the
+ * placeholder `<br>` has no text node to anchor a caret in, so the only caret
+ * position it has is the item's own start — and with the line box itself
+ * shifted a marker-width left, that start was *before* the marker while
+ * anything typed there landed after it. The caret was drawn on the wrong side
+ * of the bullet and jumped across it on the first keystroke. Leaving the line
+ * box where the text is puts the caret there too, for every shape of empty
+ * item, with no rule that has to guess which items are empty.
+ */
+.text-body li::before {
+  content: '';
+  display: inline-block;
+  /* min-width, not width: a marker wider than the indent (a two-digit
+     number) then pushes its own line along rather than painting over it —
+     the negative margin gives back one indent, not the marker's full width. */
+  min-width: 1.4em;
+  position: relative;
+  left: -1.4em;
+  margin-right: -1.4em;
+  text-indent: 0;
+}
+
+/* Chromium's disc, reproduced: a filled circle 0.3125em across, sitting
+   0.16em above the baseline. That is what the native marker paints, to within
+   a device pixel at every size — and unlike the U+2022 glyph it does not
+   change size with the theme's typeface. */
+.text-body ul > li::before {
+  height: 0.3125em;
+  vertical-align: 0.16em;
+  background:
+    radial-gradient(circle closest-side, currentColor 100%, transparent 100%)
+    left top / 0.3125em 0.3125em no-repeat;
+}
+
+/* Indented bullets (tab while editing a list) switch to a dash marker. */
+.text-body ul ul > li::before {
+  content: '-';
+  /* Not the drawn disc: a glyph, laid out like the numbers are. */
+  height: auto;
+  vertical-align: baseline;
+  background: none;
+}
+
+/* Numbered items count themselves. `list-item` is the counter Chromium's own
+   marker reads, so `<ol start>` and `<li value>` keep working. */
+.text-body ol > li::before {
+  content: counter(list-item) '.';
+}
+
+/* An authored `list-style-type` is a request for one of the browser's markers
+   — square, lower-roman, a string. Those items keep the native marker, and
+   with it the approximate hanging indent it has always had. The item's own
+   `list-style-type: none` above outranks anything it merely inherits, so a
+   type set on the list itself has to be handed back explicitly. */
+.text-body li[style*="list-style-type"],
+.text-body [style*="list-style-type"] li {
+  list-style-type: inherit;
+}
+.text-body li[style*="list-style-type"]::marker,
+.text-body [style*="list-style-type"] li::marker {
+  content: normal;
+}
+.text-body li[style*="list-style-type"]::before,
+.text-body [style*="list-style-type"] li::before {
+  content: none;
+}
+/* With no `::before` to hang the indent, those items hang it the old way. */
+.text-body li[style*="list-style-type"],
+.text-body [style*="list-style-type"] li {
+  text-indent: -1.4em;
+}
+
+/* An item that only holds an indented list -- the first item of a list,
+   indented, hangs in one -- is not a line of the text: no marker, so no line
+   of its own, and no number, so the item after it is still 1. After the
+   rules above, which an authored list-style-type on the list would reach. */
+.text-body li[data-list-holder] {
+  counter-increment: list-item 0;
+  list-style-type: none;
+}
+.text-body li[data-list-holder]::before,
+.text-body li[data-list-holder]::marker {
+  content: none;
+}
+
+/* Blocks nested in an item (a wrapped paragraph, a sub-list) are not the
+   marker line and must not inherit its hanging indent. */
+.text-body li > :is(p, div, ul, ol, table) {
+  text-indent: 0;
+}
+
+/* Every level below the first indents by one step relative to the level
+   above. Inside an item the item's own padding already supplies that step;
+   Chromium's indent command writes the sub-list as a *sibling* of its item
+   (see canvas.ts), so that shape needs the step spelled out. */
+.text-body :is(ul, ol) > :is(ul, ol) {
+  padding-left: 1.4em;
+}
+
+/* An indented paragraph outside a list (`data-indent`, the Indent buttons)
+   steps in by the same 1.4em per level. Items indent by nesting instead, so
+   the attribute is ignored on one. */
+.text-body [data-indent="1"]:not(li) { margin-left: 1.4em; }
+.text-body [data-indent="2"]:not(li) { margin-left: 2.8em; }
+.text-body [data-indent="3"]:not(li) { margin-left: 4.2em; }
+.text-body [data-indent="4"]:not(li) { margin-left: 5.6em; }
+.text-body [data-indent="5"]:not(li) { margin-left: 7em; }
+.text-body [data-indent="6"]:not(li) { margin-left: 8.4em; }
+.text-body [data-indent="7"]:not(li) { margin-left: 9.8em; }
+.text-body [data-indent="8"]:not(li) { margin-left: 11.2em; }
+
+/* An authored marker colour is independent of character-level text runs.
+   Without this opt-in, markers keep following the list item's colour and
+   theme.css can continue to style them normally. The drawn disc takes its
+   fill from `currentColor`, so colouring the box colours the marker. */
+.text-body li[data-list-marker-color]::before,
+.text-body li[data-list-marker-color]::marker {
+  color: var(--list-marker-color) !important;
+}
+/* @authoring-lists end */
+
+/* Tables pasted from spreadsheets and web pages remain ordinary editable
+   HTML. These restrained defaults make unstyled tables readable while inline
+   cell colours from the source (or the Props panel) continue to win. */
+.text-body table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.text-body :is(th, td) {
+  min-width: 1.5em;
+  padding: 0.2em 0.35em;
+  border: 1px solid currentColor;
+  vertical-align: top;
+}
+
+.text-body th { font-weight: 700; }
+
+/* A paragraph is a block, and the only gap between two of them is the deck's
+   own paragraph spacing — never the browser's 1em default, which would make
+   text jump the moment the editor turned imported `<br>` breaks into blocks. */
+.text-body :is(p, h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+}
+
+/* Explicit paragraph spacing: one number governs the gap between paragraphs
+   and between bullets. The element carries data-paragraph-spacing and the
+   --paragraph-spacing variable; unset elements keep the defaults above. */
+/* :where keeps this reset at the same specificity as the spacing rule below,
+   so the later rule wins on the elements both match. */
+[data-paragraph-spacing] .text-body :where(p, ul, ol, li) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+[data-paragraph-spacing] .text-content > * + *,
+[data-paragraph-spacing] .text-body li + li:not(:is(ul, ol) :is(ul, ol) li) {
+  margin-top: var(--paragraph-spacing, 0);
+}
+
+/* Indented bullets are a group under their parent item, not paragraphs of
+   their own: no paragraph spacing between them, and none before the first of
+   them. The :not() above leaves every nested item — in the saved
+   `li > ul > li` shape and in the `ul > ul > li` shape Chromium's indent
+   writes while editing — to the reset, which zeroes it. */
+</style>
+<style data-authoring-lists>@layer deckwerk-authoring-lists {
+@scope (body) to ([data-element="html"], .text-body) {
+
+/* Bulleted lists inside text elements. theme.css can restyle the markers. */
+/* No text-align of its own: a list follows the element's alignment like any
+   other block, so centring a bulleted text element actually centres it. */
+:is(ul, ol) {
+  margin: 0;
+  /* Markers sit flush with the text box: no inset on the list itself. */
+  padding-left: 0;
+}
+
+/*
+ * The marker is laid out inside the item and the item hangs its wrapped
+ * lines: the bullet (or number) starts at the box edge with no whitespace
+ * before it, while continuation lines line up under the first line's text.
+ *
+ * The item paints that marker itself, because the hanging indent has to be
+ * the marker's width and nothing else, and a native marker's width is not a
+ * number CSS can ask for. It was an em-relative guess — 1.4em, against
+ * Chromium's real 1.32em for a disc in Helvetica Neue, 1.29em in a monospace,
+ * and 0.61em for the nested dash — so every line after the first, wrapped or
+ * after a hard break, started a few pixels right of the line above it, and
+ * half an em right of it under a dash. An inline-block of a width we choose
+ * closes that gap by construction: the marker box *is* the indent.
+ */
+li {
+  margin: 0.15em 0;
+  list-style-position: inside;
+  list-style-type: none;
+  padding-left: 1.4em;
+}
+
+/* Suppressed, not removed. `list-style-type` stays the way an author or an
+   import asks for one of the browser's own markers (see below), and engines
+   without `::marker` content still honour the `list-style-type: none` above. */
+li::marker {
+  content: '';
+}
+
+/*
+ * The marker box. Its width is the item's hanging indent — keep the two in
+ * step — and the item's own hanging indent must not shift what it draws.
+ *
+ * The indent is hung by the marker rather than by a negative `text-indent` on
+ * the item. The marker is laid out at the start of the line, painted one
+ * indent to the left of where it sits, and gives that indent back as advance,
+ * so the text after it still lands at the content edge. Relative offsets and
+ * negative margins move what is painted and what follows, never the line box
+ * itself, so all of this comes out where a hanging indent put it.
+ *
+ * The reason to hang it this way is the caret. An item holding nothing but the
+ * placeholder `<br>` has no text node to anchor a caret in, so the only caret
+ * position it has is the item's own start — and with the line box itself
+ * shifted a marker-width left, that start was *before* the marker while
+ * anything typed there landed after it. The caret was drawn on the wrong side
+ * of the bullet and jumped across it on the first keystroke. Leaving the line
+ * box where the text is puts the caret there too, for every shape of empty
+ * item, with no rule that has to guess which items are empty.
+ */
+li::before {
+  content: '';
+  display: inline-block;
+  /* min-width, not width: a marker wider than the indent (a two-digit
+     number) then pushes its own line along rather than painting over it —
+     the negative margin gives back one indent, not the marker's full width. */
+  min-width: 1.4em;
+  position: relative;
+  left: -1.4em;
+  margin-right: -1.4em;
+  text-indent: 0;
+}
+
+/* Chromium's disc, reproduced: a filled circle 0.3125em across, sitting
+   0.16em above the baseline. That is what the native marker paints, to within
+   a device pixel at every size — and unlike the U+2022 glyph it does not
+   change size with the theme's typeface. */
+ul > li::before {
+  height: 0.3125em;
+  vertical-align: 0.16em;
+  background:
+    radial-gradient(circle closest-side, currentColor 100%, transparent 100%)
+    left top / 0.3125em 0.3125em no-repeat;
+}
+
+/* Indented bullets (tab while editing a list) switch to a dash marker. */
+ul ul > li::before {
+  content: '-';
+  /* Not the drawn disc: a glyph, laid out like the numbers are. */
+  height: auto;
+  vertical-align: baseline;
+  background: none;
+}
+
+/* Numbered items count themselves. `list-item` is the counter Chromium's own
+   marker reads, so `<ol start>` and `<li value>` keep working. */
+ol > li::before {
+  content: counter(list-item) '.';
+}
+
+/* An authored `list-style-type` is a request for one of the browser's markers
+   — square, lower-roman, a string. Those items keep the native marker, and
+   with it the approximate hanging indent it has always had. The item's own
+   `list-style-type: none` above outranks anything it merely inherits, so a
+   type set on the list itself has to be handed back explicitly. */
+li[style*="list-style-type"],
+[style*="list-style-type"] li {
+  list-style-type: inherit;
+}
+li[style*="list-style-type"]::marker,
+[style*="list-style-type"] li::marker {
+  content: normal;
+}
+li[style*="list-style-type"]::before,
+[style*="list-style-type"] li::before {
+  content: none;
+}
+/* With no `::before` to hang the indent, those items hang it the old way. */
+li[style*="list-style-type"],
+[style*="list-style-type"] li {
+  text-indent: -1.4em;
+}
+
+/* An item that only holds an indented list -- the first item of a list,
+   indented, hangs in one -- is not a line of the text: no marker, so no line
+   of its own, and no number, so the item after it is still 1. After the
+   rules above, which an authored list-style-type on the list would reach. */
+li[data-list-holder] {
+  counter-increment: list-item 0;
+  list-style-type: none;
+}
+li[data-list-holder]::before,
+li[data-list-holder]::marker {
+  content: none;
+}
+
+/* Blocks nested in an item (a wrapped paragraph, a sub-list) are not the
+   marker line and must not inherit its hanging indent. */
+li > :is(p, div, ul, ol, table) {
+  text-indent: 0;
+}
+
+/* Every level below the first indents by one step relative to the level
+   above. Inside an item the item's own padding already supplies that step;
+   Chromium's indent command writes the sub-list as a *sibling* of its item
+   (see canvas.ts), so that shape needs the step spelled out. */
+:is(ul, ol) > :is(ul, ol) {
+  padding-left: 1.4em;
+}
+
+/* An indented paragraph outside a list (`data-indent`, the Indent buttons)
+   steps in by the same 1.4em per level. Items indent by nesting instead, so
+   the attribute is ignored on one. */
+[data-indent="1"]:not(li) { margin-left: 1.4em; }
+[data-indent="2"]:not(li) { margin-left: 2.8em; }
+[data-indent="3"]:not(li) { margin-left: 4.2em; }
+[data-indent="4"]:not(li) { margin-left: 5.6em; }
+[data-indent="5"]:not(li) { margin-left: 7em; }
+[data-indent="6"]:not(li) { margin-left: 8.4em; }
+[data-indent="7"]:not(li) { margin-left: 9.8em; }
+[data-indent="8"]:not(li) { margin-left: 11.2em; }
+
+/* An authored marker colour is independent of character-level text runs.
+   Without this opt-in, markers keep following the list item's colour and
+   theme.css can continue to style them normally. The drawn disc takes its
+   fill from `currentColor`, so colouring the box colours the marker. */
+li[data-list-marker-color]::before,
+li[data-list-marker-color]::marker {
+  color: var(--list-marker-color) !important;
+}
+
+:is(ul, ol):not(li *, :is(ul, ol) *) { display: flow-root; }
+}
+}</style>
+<link rel="stylesheet" href="theme.css">
+<style>
+  body { background: #1b1b1f; padding: 32px 0; }
+  section.slide { box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5); }
+  section.slide + section.slide { margin-top: 32px; }
+</style>
+
+<script>
+function fitAutoTextElement(node, minimum = 6) {
+  const body = node.querySelector(":scope > .text-body");
+  const content = body?.querySelector(":scope > .text-content");
+  if (!body || !content || body.clientWidth <= 0 || body.clientHeight <= 0) return null;
+  content.style.removeProperty("font-size");
+  content.style.removeProperty("transform");
+  content.style.removeProperty("transform-origin");
+  delete content.dataset.fittedScaleX;
+  const ceiling = Number.parseFloat(getComputedStyle(node).fontSize);
+  if (!Number.isFinite(ceiling) || ceiling <= 0) return null;
+  if (node.dataset.fitMode === "condense") {
+    const room = Math.max(0, body.clientWidth - Math.max(1, body.clientWidth * 0.01));
+    const width = content.scrollWidth;
+    if (width > room && width > 0) {
+      const scale = room / width;
+      const align = getComputedStyle(body).textAlign;
+      const slack = body.clientWidth - width * scale;
+      const shift = align === "right" || align === "end" ? slack : align === "center" ? slack / 2 : 0;
+      content.style.transform = `${shift > 0 ? `translateX(${Math.round(shift * 10) / 10}px) ` : ""}scaleX(${scale})`;
+      content.style.transformOrigin = "0 50%";
+      content.dataset.fittedScaleX = String(Math.round(scale * 1e3) / 1e3);
+    }
+    content.dataset.fittedFontSize = String(ceiling);
+    return ceiling;
+  }
+  const narrowed = Math.max(0, body.clientWidth - Math.max(1, body.clientWidth * 0.01));
+  const priorWidth = content.style.getPropertyValue("width");
+  const priorPriority = content.style.getPropertyPriority("width");
+  content.style.setProperty("width", `${narrowed}px`);
+  const restoreWidth = () => {
+    if (priorWidth) content.style.setProperty("width", priorWidth, priorPriority);
+    else content.style.removeProperty("width");
+  };
+  const fits = (size) => {
+    content.style.fontSize = `${size}px`;
+    return content.scrollWidth <= narrowed + 0.5 && content.scrollHeight <= body.clientHeight + 0.5;
+  };
+  if (fits(ceiling)) {
+    restoreWidth();
+    content.dataset.fittedFontSize = String(ceiling);
+    return ceiling;
+  }
+  let low = Math.min(minimum, ceiling);
+  let high = ceiling;
+  for (let i = 0; i < 10; i++) {
+    const middle = (low + high) / 2;
+    if (fits(middle)) low = middle;
+    else high = middle;
+  }
+  restoreWidth();
+  const fitted = Math.round(low * 10) / 10;
+  content.style.fontSize = `${fitted}px`;
+  content.dataset.fittedFontSize = String(fitted);
+  return fitted;
+}
+(() => {
+  const fit = () => {
+    for (const node of document.querySelectorAll('[data-autofit="true"], [data-nowrap="true"]')) {
+      fitAutoTextElement(node);
+    }
+  };
+  const run = () => requestAnimationFrame(fit);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  // Web fonts replace fallback metrics after the first layout, exactly as they
+  // do in the player, and a fit measured against the wrong metrics is wrong.
+  if (document.fonts) document.fonts.ready.then(run);
+})();
+</script>
+<style>
+html, body { width:100%; height:100%; margin:0; padding:0; overflow:hidden; background:transparent; }
+section.slide { position:absolute; transform-origin:top left; box-shadow:none; margin:0; }
+</style>
+</head>
+<body>
+<section data-sync-videos="true" class="slide" data-slide-id="slide-x22btdia" data-canvas="1920x1080" data-base="mof5trq627.9bnkskkl25.wvjl67o803-0-1mjsfpb3rfi" data-base-ids="[&quot;shape-ijceydsh&quot;,&quot;shape-t8928iv4&quot;,&quot;text-cexpwyx5&quot;,&quot;image-x8f1qge4&quot;,&quot;text-1abbwnt9&quot;,&quot;shape-6y1xd9bj&quot;,&quot;text-ozynu5wl&quot;,&quot;video-lsksuelr&quot;,&quot;video-vqihb7t8&quot;,&quot;video-kj9gzfgp&quot;,&quot;video-r5k9gyew&quot;]" data-layout="standard">
+  <div data-element-id="shape-ijceydsh" data-morph="" data-lineage-id="shape-h9nvlj5o" data-base="2txm4f3x9h@578,17,1332,1036,0" data-element="shape" data-shape="rect" data-stroke="#faf9f5" data-stroke-width="1" data-radius="20" style="position:absolute; left:578px; top:17px; width:1332px; height:1036px; border-radius:20px;"><svg data-element="none" width="100%" height="100%" viewBox="0 0 1332 1036" preserveAspectRatio="none" style="display:block; overflow:visible"><rect x="0.5" y="0.5" width="1331" height="1035" rx="20" fill="none" stroke="#faf9f5" stroke-width="1"/></svg></div>
+  <div data-element-id="shape-t8928iv4" data-morph="" data-lineage-id="shape-ylumowfi" data-base="e409yayt9n@330,97,1573,2,0" data-element="shape" data-shape="line" data-stroke="#faf9f5" data-stroke-width="1" data-radius="0" data-stroke-style="brush" style="position:absolute; left:330px; top:97px; width:1573px; height:2px;"><svg data-element="none" width="100%" height="100%" viewBox="0 0 1573 2" preserveAspectRatio="none" style="display:block; overflow:visible"><defs><filter id="brush-shape-t8928iv4" filterUnits="userSpaceOnUse" x="-10" y="-10" width="1593" height="22"><feGaussianBlur stdDeviation="0.33"/></filter></defs><path class="shape-stroke brush-stroke" d="M 0 1.04 L 0.03 1.04 L 0.12 1.04 L 0.26 1.04 L 0.47 1.04 L 0.73 1.05 L 1.05 1.07 L 1.43 1.1 L 1.86 1.13 L 2.35 1.18 L 2.9 1.24 L 3.5 1.3 L 4.16 1.37 L 4.88 1.42 L 5.65 1.46 L 6.47 1.46 L 7.35 1.46 L 8.28 1.46 L 9.27 1.46 L 10.31 1.46 L 11.4 1.46 L 12.55 1.46 L 13.75 1.46 L 15 1.46 L 16.31 1.46 L 17.67 1.46 L 19.07 1.46 L 20.53 1.46 L 22.04 1.46 L 23.61 1.46 L 25.22 1.46 L 26.88 1.46 L 28.59 1.46 L 30.35 1.46 L 32.16 1.46 L 34.02 1.46 L 35.93 1.46 L 37.89 1.46 L 39.89 1.46 L 41.94 1.46 L 44.04 1.46 L 46.19 1.46 L 48.39 1.46 L 50.63 1.46 L 52.91 1.46 L 55.25 1.46 L 57.62 1.46 L 60.05 1.46 L 62.52 1.46 L 65.03 1.47 L 67.59 1.47 L 70.19 1.47 L 72.84 1.47 L 75.53 1.47 L 78.26 1.47 L 81.04 1.47 L 83.86 1.47 L 86.72 1.47 L 89.63 1.47 L 92.57 1.47 L 95.56 1.47 L 98.59 1.47 L 101.66 1.47 L 104.77 1.47 L 107.92 1.47 L 111.11 1.47 L 114.34 1.47 L 117.61 1.47 L 120.92 1.47 L 124.27 1.47 L 127.66 1.47 L 131.08 1.47 L 134.55 1.47 L 138.05 1.47 L 141.59 1.47 L 145.16 1.47 L 148.78 1.47 L 152.43 1.47 L 156.11 1.47 L 159.83 1.47 L 163.59 1.47 L 167.38 1.47 L 171.21 1.47 L 175.08 1.47 L 178.97 1.47 L 182.9 1.47 L 186.87 1.47 L 190.87 1.47 L 194.9 1.48 L 198.97 1.48 L 203.06 1.48 L 207.2 1.48 L 211.36 1.48 L 215.55 1.48 L 219.78 1.48 L 224.04 1.48 L 228.32 1.48 L 232.64 1.48 L 236.99 1.48 L 241.37 1.48 L 245.78 1.48 L 250.22 1.48 L 254.69 1.48 L 259.18 1.48 L 263.71 1.48 L 268.26 1.48 L 272.85 1.48 L 277.46 1.48 L 282.09 1.48 L 286.76 1.48 L 291.45 1.48 L 296.16 1.48 L 300.91 1.48 L 305.68 1.48 L 310.47 1.48 L 315.29 1.48 L 320.14 1.48 L 325.01 1.48 L 329.91 1.48 L 334.82 1.48 L 339.77 1.49 L 344.73 1.49 L 349.72 1.49 L 354.74 1.49 L 359.77 1.49 L 364.83 1.49 L 369.91 1.49 L 375.01 1.49 L 380.14 1.49 L 385.28 1.49 L 390.45 1.49 L 395.63 1.49 L 400.84 1.49 L 406.07 1.49 L 411.31 1.49 L 416.58 1.49 L 421.87 1.49 L 427.17 1.49 L 432.49 1.49 L 437.83 1.49 L 443.19 1.49 L 448.57 1.49 L 453.96 1.49 L 459.37 1.49 L 464.8 1.49 L 470.25 1.49 L 475.71 1.49 L 481.18 1.49 L 486.68 1.49 L 492.18 1.49 L 497.71 1.49 L 503.24 1.49 L 508.8 1.49 L 514.36 1.49 L 519.94 1.49 L 525.54 1.49 L 531.14 1.49 L 536.76 1.5 L 542.39 1.5 L 548.04 1.5 L 553.7 1.5 L 559.36 1.5 L 565.04 1.5 L 570.74 1.5 L 576.44 1.5 L 582.15 1.5 L 587.87 1.5 L 593.61 1.5 L 599.35 1.5 L 605.1 1.5 L 610.86 1.5 L 616.64 1.5 L 622.41 1.5 L 628.2 1.5 L 634 1.5 L 639.8 1.5 L 645.61 1.5 L 651.43 1.5 L 657.25 1.5 L 663.08 1.5 L 668.92 1.5 L 674.76 1.5 L 680.61 1.5 L 686.46 1.5 L 692.32 1.5 L 698.18 1.5 L 704.05 1.5 L 709.92 1.5 L 715.8 1.5 L 721.68 1.5 L 727.56 1.5 L 733.45 1.5 L 739.34 1.5 L 745.23 1.5 L 751.12 1.5 L 757.01 1.5 L 762.91 1.5 L 768.81 1.5 L 774.7 1.5 L 780.6 1.5 L 786.5 1.5 L 792.4 1.5 L 798.3 1.5 L 804.19 1.5 L 810.09 1.5 L 815.99 1.5 L 821.88 1.5 L 827.77 1.5 L 833.66 1.5 L 839.55 1.5 L 845.44 1.5 L 851.32 1.5 L 857.2 1.5 L 863.08 1.5 L 868.95 1.5 L 874.82 1.5 L 880.68 1.5 L 886.54 1.5 L 892.39 1.5 L 898.24 1.5 L 904.08 1.5 L 909.92 1.5 L 915.75 1.5 L 921.57 1.5 L 927.39 1.5 L 933.2 1.5 L 939 1.5 L 944.8 1.5 L 950.59 1.5 L 956.36 1.5 L 962.14 1.5 L 967.9 1.5 L 973.65 1.5 L 979.39 1.5 L 985.13 1.5 L 990.85 1.5 L 996.56 1.5 L 1002.26 1.5 L 1007.96 1.5 L 1013.64 1.5 L 1019.3 1.5 L 1024.96 1.5 L 1030.61 1.5 L 1036.24 1.5 L 1041.86 1.49 L 1047.46 1.49 L 1053.06 1.49 L 1058.64 1.49 L 1064.2 1.49 L 1069.76 1.49 L 1075.29 1.49 L 1080.82 1.49 L 1086.32 1.49 L 1091.82 1.49 L 1097.29 1.49 L 1102.75 1.49 L 1108.2 1.49 L 1113.63 1.49 L 1119.04 1.49 L 1124.43 1.49 L 1129.81 1.49 L 1135.17 1.49 L 1140.51 1.49 L 1145.83 1.49 L 1151.13 1.49 L 1156.42 1.49 L 1161.69 1.49 L 1166.93 1.49 L 1172.16 1.49 L 1177.37 1.49 L 1182.55 1.49 L 1187.72 1.49 L 1192.86 1.49 L 1197.99 1.49 L 1203.09 1.49 L 1208.17 1.49 L 1213.23 1.49 L 1218.26 1.49 L 1223.28 1.49 L 1228.27 1.49 L 1233.23 1.49 L 1238.18 1.48 L 1243.09 1.48 L 1247.99 1.48 L 1252.86 1.48 L 1257.71 1.48 L 1262.53 1.48 L 1267.32 1.48 L 1272.09 1.48 L 1276.84 1.48 L 1281.55 1.48 L 1286.24 1.48 L 1290.91 1.48 L 1295.54 1.48 L 1300.15 1.48 L 1304.74 1.48 L 1309.29 1.48 L 1313.82 1.48 L 1318.31 1.48 L 1322.78 1.48 L 1327.22 1.48 L 1331.63 1.48 L 1336.01 1.48 L 1340.36 1.48 L 1344.68 1.48 L 1348.96 1.48 L 1353.22 1.48 L 1357.45 1.48 L 1361.64 1.48 L 1365.8 1.48 L 1369.94 1.48 L 1374.03 1.48 L 1378.1 1.48 L 1382.13 1.47 L 1386.13 1.47 L 1390.1 1.47 L 1394.03 1.47 L 1397.92 1.47 L 1401.79 1.47 L 1405.62 1.47 L 1409.41 1.47 L 1413.17 1.47 L 1416.89 1.47 L 1420.57 1.47 L 1424.22 1.47 L 1427.84 1.47 L 1431.41 1.47 L 1434.95 1.47 L 1438.45 1.47 L 1441.92 1.47 L 1445.34 1.47 L 1448.73 1.47 L 1452.08 1.47 L 1455.39 1.47 L 1458.66 1.47 L 1461.89 1.47 L 1465.08 1.47 L 1468.23 1.47 L 1471.34 1.47 L 1474.41 1.47 L 1477.44 1.47 L 1480.43 1.47 L 1483.37 1.47 L 1486.28 1.47 L 1489.14 1.47 L 1491.96 1.47 L 1494.74 1.47 L 1497.47 1.47 L 1500.16 1.47 L 1502.81 1.47 L 1505.41 1.47 L 1507.97 1.47 L 1510.48 1.46 L 1512.95 1.46 L 1515.38 1.46 L 1517.75 1.46 L 1520.09 1.46 L 1522.37 1.46 L 1524.61 1.46 L 1526.81 1.46 L 1528.96 1.46 L 1531.06 1.46 L 1533.11 1.46 L 1535.11 1.46 L 1537.07 1.46 L 1538.98 1.46 L 1540.84 1.46 L 1542.65 1.46 L 1544.41 1.46 L 1546.12 1.46 L 1547.78 1.46 L 1549.39 1.46 L 1550.96 1.46 L 1552.47 1.46 L 1553.93 1.46 L 1555.33 1.46 L 1556.69 1.46 L 1558 1.46 L 1559.25 1.46 L 1560.45 1.46 L 1561.6 1.46 L 1562.69 1.46 L 1563.73 1.46 L 1564.72 1.46 L 1565.65 1.46 L 1566.53 1.46 L 1567.35 1.46 L 1568.12 1.42 L 1568.84 1.37 L 1569.5 1.3 L 1570.1 1.24 L 1570.65 1.18 L 1571.14 1.13 L 1571.57 1.1 L 1571.95 1.07 L 1572.27 1.05 L 1572.53 1.04 L 1572.74 1.04 L 1572.88 1.04 L 1572.97 1.04 L 1573 1.04 L 1573 0.96 L 1572.97 0.96 L 1572.88 0.96 L 1572.74 0.96 L 1572.53 0.96 L 1572.27 0.95 L 1571.95 0.93 L 1571.57 0.9 L 1571.14 0.87 L 1570.65 0.82 L 1570.1 0.76 L 1569.5 0.7 L 1568.84 0.63 L 1568.12 0.58 L 1567.35 0.54 L 1566.53 0.54 L 1565.65 0.54 L 1564.72 0.54 L 1563.73 0.54 L 1562.69 0.54 L 1561.6 0.54 L 1560.45 0.54 L 1559.25 0.54 L 1558 0.54 L 1556.69 0.54 L 1555.33 0.54 L 1553.93 0.54 L 1552.47 0.54 L 1550.96 0.54 L 1549.39 0.54 L 1547.78 0.54 L 1546.12 0.54 L 1544.41 0.54 L 1542.65 0.54 L 1540.84 0.54 L 1538.98 0.54 L 1537.07 0.54 L 1535.11 0.54 L 1533.11 0.54 L 1531.06 0.54 L 1528.96 0.54 L 1526.81 0.54 L 1524.61 0.54 L 1522.37 0.54 L 1520.09 0.54 L 1517.75 0.54 L 1515.38 0.54 L 1512.95 0.54 L 1510.48 0.54 L 1507.97 0.53 L 1505.41 0.53 L 1502.81 0.53 L 1500.16 0.53 L 1497.47 0.53 L 1494.74 0.53 L 1491.96 0.53 L 1489.14 0.53 L 1486.28 0.53 L 1483.37 0.53 L 1480.43 0.53 L 1477.44 0.53 L 1474.41 0.53 L 1471.34 0.53 L 1468.23 0.53 L 1465.08 0.53 L 1461.89 0.53 L 1458.66 0.53 L 1455.39 0.53 L 1452.08 0.53 L 1448.73 0.53 L 1445.34 0.53 L 1441.92 0.53 L 1438.45 0.53 L 1434.95 0.53 L 1431.41 0.53 L 1427.84 0.53 L 1424.22 0.53 L 1420.57 0.53 L 1416.89 0.53 L 1413.17 0.53 L 1409.41 0.53 L 1405.62 0.53 L 1401.79 0.53 L 1397.92 0.53 L 1394.03 0.53 L 1390.1 0.53 L 1386.13 0.53 L 1382.13 0.53 L 1378.1 0.52 L 1374.03 0.52 L 1369.94 0.52 L 1365.8 0.52 L 1361.64 0.52 L 1357.45 0.52 L 1353.22 0.52 L 1348.96 0.52 L 1344.68 0.52 L 1340.36 0.52 L 1336.01 0.52 L 1331.63 0.52 L 1327.22 0.52 L 1322.78 0.52 L 1318.31 0.52 L 1313.82 0.52 L 1309.29 0.52 L 1304.74 0.52 L 1300.15 0.52 L 1295.54 0.52 L 1290.91 0.52 L 1286.24 0.52 L 1281.55 0.52 L 1276.84 0.52 L 1272.09 0.52 L 1267.32 0.52 L 1262.53 0.52 L 1257.71 0.52 L 1252.86 0.52 L 1247.99 0.52 L 1243.09 0.52 L 1238.18 0.52 L 1233.23 0.51 L 1228.27 0.51 L 1223.28 0.51 L 1218.26 0.51 L 1213.23 0.51 L 1208.17 0.51 L 1203.09 0.51 L 1197.99 0.51 L 1192.86 0.51 L 1187.72 0.51 L 1182.55 0.51 L 1177.37 0.51 L 1172.16 0.51 L 1166.93 0.51 L 1161.69 0.51 L 1156.42 0.51 L 1151.13 0.51 L 1145.83 0.51 L 1140.51 0.51 L 1135.17 0.51 L 1129.81 0.51 L 1124.43 0.51 L 1119.04 0.51 L 1113.63 0.51 L 1108.2 0.51 L 1102.75 0.51 L 1097.29 0.51 L 1091.82 0.51 L 1086.32 0.51 L 1080.82 0.51 L 1075.29 0.51 L 1069.76 0.51 L 1064.2 0.51 L 1058.64 0.51 L 1053.06 0.51 L 1047.46 0.51 L 1041.86 0.51 L 1036.24 0.5 L 1030.61 0.5 L 1024.96 0.5 L 1019.3 0.5 L 1013.64 0.5 L 1007.96 0.5 L 1002.26 0.5 L 996.56 0.5 L 990.85 0.5 L 985.13 0.5 L 979.39 0.5 L 973.65 0.5 L 967.9 0.5 L 962.14 0.5 L 956.36 0.5 L 950.59 0.5 L 944.8 0.5 L 939 0.5 L 933.2 0.5 L 927.39 0.5 L 921.57 0.5 L 915.75 0.5 L 909.92 0.5 L 904.08 0.5 L 898.24 0.5 L 892.39 0.5 L 886.54 0.5 L 880.68 0.5 L 874.82 0.5 L 868.95 0.5 L 863.08 0.5 L 857.2 0.5 L 851.32 0.5 L 845.44 0.5 L 839.55 0.5 L 833.66 0.5 L 827.77 0.5 L 821.88 0.5 L 815.99 0.5 L 810.09 0.5 L 804.19 0.5 L 798.3 0.5 L 792.4 0.5 L 786.5 0.5 L 780.6 0.5 L 774.7 0.5 L 768.81 0.5 L 762.91 0.5 L 757.01 0.5 L 751.12 0.5 L 745.23 0.5 L 739.34 0.5 L 733.45 0.5 L 727.56 0.5 L 721.68 0.5 L 715.8 0.5 L 709.92 0.5 L 704.05 0.5 L 698.18 0.5 L 692.32 0.5 L 686.46 0.5 L 680.61 0.5 L 674.76 0.5 L 668.92 0.5 L 663.08 0.5 L 657.25 0.5 L 651.43 0.5 L 645.61 0.5 L 639.8 0.5 L 634 0.5 L 628.2 0.5 L 622.41 0.5 L 616.64 0.5 L 610.86 0.5 L 605.1 0.5 L 599.35 0.5 L 593.61 0.5 L 587.87 0.5 L 582.15 0.5 L 576.44 0.5 L 570.74 0.5 L 565.04 0.5 L 559.36 0.5 L 553.7 0.5 L 548.04 0.5 L 542.39 0.5 L 536.76 0.5 L 531.14 0.51 L 525.54 0.51 L 519.94 0.51 L 514.36 0.51 L 508.8 0.51 L 503.24 0.51 L 497.71 0.51 L 492.18 0.51 L 486.68 0.51 L 481.18 0.51 L 475.71 0.51 L 470.25 0.51 L 464.8 0.51 L 459.37 0.51 L 453.96 0.51 L 448.57 0.51 L 443.19 0.51 L 437.83 0.51 L 432.49 0.51 L 427.17 0.51 L 421.87 0.51 L 416.58 0.51 L 411.31 0.51 L 406.07 0.51 L 400.84 0.51 L 395.63 0.51 L 390.45 0.51 L 385.28 0.51 L 380.14 0.51 L 375.01 0.51 L 369.91 0.51 L 364.83 0.51 L 359.77 0.51 L 354.74 0.51 L 349.72 0.51 L 344.73 0.51 L 339.77 0.51 L 334.82 0.52 L 329.91 0.52 L 325.01 0.52 L 320.14 0.52 L 315.29 0.52 L 310.47 0.52 L 305.68 0.52 L 300.91 0.52 L 296.16 0.52 L 291.45 0.52 L 286.76 0.52 L 282.09 0.52 L 277.46 0.52 L 272.85 0.52 L 268.26 0.52 L 263.71 0.52 L 259.18 0.52 L 254.69 0.52 L 250.22 0.52 L 245.78 0.52 L 241.37 0.52 L 236.99 0.52 L 232.64 0.52 L 228.32 0.52 L 224.04 0.52 L 219.78 0.52 L 215.55 0.52 L 211.36 0.52 L 207.2 0.52 L 203.06 0.52 L 198.97 0.52 L 194.9 0.52 L 190.87 0.53 L 186.87 0.53 L 182.9 0.53 L 178.97 0.53 L 175.08 0.53 L 171.21 0.53 L 167.38 0.53 L 163.59 0.53 L 159.83 0.53 L 156.11 0.53 L 152.43 0.53 L 148.78 0.53 L 145.16 0.53 L 141.59 0.53 L 138.05 0.53 L 134.55 0.53 L 131.08 0.53 L 127.66 0.53 L 124.27 0.53 L 120.92 0.53 L 117.61 0.53 L 114.34 0.53 L 111.11 0.53 L 107.92 0.53 L 104.77 0.53 L 101.66 0.53 L 98.59 0.53 L 95.56 0.53 L 92.57 0.53 L 89.63 0.53 L 86.72 0.53 L 83.86 0.53 L 81.04 0.53 L 78.26 0.53 L 75.53 0.53 L 72.84 0.53 L 70.19 0.53 L 67.59 0.53 L 65.03 0.53 L 62.52 0.54 L 60.05 0.54 L 57.62 0.54 L 55.25 0.54 L 52.91 0.54 L 50.63 0.54 L 48.39 0.54 L 46.19 0.54 L 44.04 0.54 L 41.94 0.54 L 39.89 0.54 L 37.89 0.54 L 35.93 0.54 L 34.02 0.54 L 32.16 0.54 L 30.35 0.54 L 28.59 0.54 L 26.88 0.54 L 25.22 0.54 L 23.61 0.54 L 22.04 0.54 L 20.53 0.54 L 19.07 0.54 L 17.67 0.54 L 16.31 0.54 L 15 0.54 L 13.75 0.54 L 12.55 0.54 L 11.4 0.54 L 10.31 0.54 L 9.27 0.54 L 8.28 0.54 L 7.35 0.54 L 6.47 0.54 L 5.65 0.54 L 4.88 0.58 L 4.16 0.63 L 3.5 0.7 L 2.9 0.76 L 2.35 0.82 L 1.86 0.87 L 1.43 0.9 L 1.05 0.93 L 0.73 0.95 L 0.47 0.96 L 0.26 0.96 L 0.12 0.96 L 0.03 0.96 L 0 0.96 Z" fill="#faf9f5" stroke="none" filter="url(#brush-shape-t8928iv4)"/></svg></div>
+  <div data-element-id="text-cexpwyx5" data-morph="" data-lineage-id="text-6j3jkclr" data-base="joe5z243y7@689,19,271,62,0" class="element element-text" data-valign="top" data-auto-size="true" style="position:absolute; left:689px; top:19px; width:271px; height:62px;  font-family:&quot;Roboto Mono&quot;, monospace; text-align:center;"><div class="text-body" data-element="none" style="display:flex; flex-direction:column; justify-content:flex-start; width:100%; height:100%;"><div class="text-content" data-text-content style="width:100%; font-family:&quot;Roboto Mono&quot;, monospace;"><span style="color: rgb(250, 249, 245); font-size: 30px; font-style: normal;">&gt;_ coding agent</span></div></div></div>
+  <img data-theme-monochrome="true" data-element-id="image-x8f1qge4" data-morph="" data-lineage-id="image-muce8iek" data-base="1gtveroe10p@593,29,89,50,0" src="assets/ChatGPT-Logo.d752aa76.svg" alt="ChatGPT-Logo.svg" style="position:absolute; left:593px; top:29px; width:89px; height:50px; object-fit:contain;">
+  <div data-element-id="text-1abbwnt9" data-morph="" data-lineage-id="text-proxy-tube-title" data-base="mcixeej4st@358,115,530,32,0" class="element element-text" data-valign="top" style="position:absolute; left:358px; top:115px; width:530px; height:32px;  font-family:'Roboto Mono',monospace; font-size:24px; font-weight:500; color:#faf9f5; text-align:left;"><div class="text-body" data-element="none" style="display:flex; flex-direction:column; justify-content:flex-start; width:100%; height:100%;"><div class="text-content" data-text-content style="width:100%; color:#faf9f5; font-family:'Roboto Mono',monospace; font-weight:500;"><span style="font-style: italic;">&gt; Edit Constraints</span></div></div></div>
+  <div data-element-id="text-ozynu5wl" data-morph="" data-lineage-id="text-proxy-tube-title" data-base="dzs7lbyzar@89,733,241,100,0" class="element element-text" data-valign="top" style="position:absolute; left:89px; top:733px; width:241px; height:100px;  font-family:'Roboto Mono',monospace; font-size:24px; font-weight:500; color:#faf9f5; text-align:left;"><div class="text-body" data-element="none" style="display:flex; flex-direction:column; justify-content:flex-start; width:100%; height:100%;"><div class="text-content" data-text-content style="width:100%; color:#faf9f5; font-family:'Roboto Mono',monospace; font-weight:500;"><span style="font-size: 20px; font-style: italic; font-weight: 400;">"generate a morphable model of an elephant..."</span></div></div></div>
+  <div data-element-id="shape-6y1xd9bj" data-morph="" data-lineage-id="shape-vmwxpeau" data-base="1gsy59yb2u3@315,669,152,68,0" data-element="shape" data-shape="path" data-stroke="#faf9f5" data-stroke-width="1" data-radius="0" data-arrow-end="true" data-arrow-size="10" data-start-cap="dot" data-path="M 0 0 C 25 62 87.28 69.49 152 67" data-path-size="152,68" style="position:absolute; left:315px; top:669px; width:152px; height:68px;"><svg data-element="none" width="100%" height="100%" viewBox="0 0 152 68" preserveAspectRatio="none" style="display:block; overflow:visible"><path d="M 0 0 C 23.65 58.64 80.65 69.14 141.5 67.31" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#faf9f5" stroke-width="1"/><circle class="line-cap" cx="0" cy="0" r="2.5" fill="#faf9f5" stroke="none"/><path class="arrowhead" d="M 152 67 L 142.15 72.3 L 142.02 67.8 L 141.02 67.83 L 140.99 66.83 L 141.99 66.8 L 141.85 62.3 Z" fill="#faf9f5" stroke="none"/></svg></div>
+  <video data-element-id="video-lsksuelr" data-base="1z9r6kgcnv1@15,349,530,300,0" data-src-desktop="../assets/media/e6783f8f7efd6c8061af-desktop.webm" data-src-mobile="../assets/media/e6783f8f7efd6c8061af-mobile.webm" data-trim="0," loop muted data-border-width="2" data-border-color="#f0f0f0" style="position:absolute; left:15px; top:349px; width:530px; height:300px; outline:2px solid #f0f0f0; outline-offset:-2px; object-fit:contain;" preload="none"></video>
+  <video data-element-id="video-vqihb7t8" data-base="2fmjwct77bb@591,295,774,438,0" data-src-desktop="../assets/media/aa779f692440d985714c-desktop.webm" data-src-mobile="../assets/media/aa779f692440d985714c-mobile.webm" data-trim="0," loop muted style="position:absolute; left:591px; top:295px; width:774px; height:438px; object-fit:contain;" preload="none"></video>
+  <video data-element-id="video-kj9gzfgp" data-base="k9lgeijxha@978,177,774,774,0" data-src-desktop="../assets/media/78193a0ba408e49ab401-desktop.webm" data-src-mobile="../assets/media/78193a0ba408e49ab401-mobile.webm" data-trim="0," loop muted style="position:absolute; left:978px; top:177px; width:774px; height:774px; object-fit:contain;" preload="none"></video>
+  <video data-element-id="video-r5k9gyew" data-base="58mn2e6o7f@888,521,774,774,0" data-src-desktop="../assets/media/71584d2d4b11e89b0cbc-desktop.webm" data-src-mobile="../assets/media/71584d2d4b11e89b0cbc-mobile.webm" data-trim="0," loop muted style="position:absolute; left:888px; top:521px; width:774px; height:774px; object-fit:contain;" preload="none"></video>
+</section>
+<script src="../slides/theme.js"></script>
+<script src="../slides/embed.js"></script>
+</body>
+</html>

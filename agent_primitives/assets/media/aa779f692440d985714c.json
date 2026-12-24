@@ -1,0 +1,34 @@
+{
+  "source": "gpt_proxy_geom/assets/Pug_Unified_Matched_Cycles.cc8db8cd.mp4",
+  "originalBytes": 7808979,
+  "recipe": {
+    "version": 2,
+    "codec": "libvpx-vp9",
+    "desktop": {
+      "edge": 1280,
+      "crf": 30
+    },
+    "mobile": {
+      "edge": 720,
+      "crf": 33
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "file": "aa779f692440d985714c-desktop.webm",
+      "bytes": 1792445,
+      "width": 774,
+      "height": 438,
+      "duration": 11.25,
+      "retainedOriginal": false
+    },
+    "mobile": {
+      "file": "aa779f692440d985714c-mobile.webm",
+      "bytes": 1240698,
+      "width": 720,
+      "height": 406,
+      "duration": 11.25,
+      "retainedOriginal": false
+    }
+  }
+}

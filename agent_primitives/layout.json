@@ -25,7 +25,7 @@
       "type": "slide",
       "title": "Test-time optimization",
       "deck": "gpt_proxy_geom",
-      "slide": 19,
+      "slide": 23,
       "theme": "website",
       "src": "slides/test-time-optimization.html",
       "maxWidth": 800,
@@ -40,7 +40,7 @@
       "type": "slide",
       "title": "Feed-forward prediction",
       "deck": "gpt_proxy_geom",
-      "slide": 20,
+      "slide": 24,
       "theme": "website",
       "src": "slides/feed-forward.html",
       "maxWidth": 800,
@@ -55,15 +55,15 @@
       "type": "slide",
       "title": "Synthesizing editable scene programs",
       "deck": "gpt_proxy_geom",
-      "slide": 21,
+      "slide": 25,
       "theme": "website",
       "src": "slides/agentic-graphics.html",
       "maxWidth": 800,
       "crop": {
-        "x": 20,
-        "y": 300,
-        "width": 1840,
-        "height": 570
+        "x": 30,
+        "y": 200,
+        "width": 1820,
+        "height": 580
       }
     },
     "geometry-slide": {
@@ -72,37 +72,20 @@
       "deck": "gpt_proxy_geom",
       "slides": [
         {
-          "label": "T-Rex tail",
-          "slide": 4,
+          "label": "Pug",
+          "slide": 16,
           "theme": "dark",
-          "secondaryTheme": "dark",
-          "secondarySlide": 5
-        },
-        {
-          "label": "T-Rex head",
-          "slide": 6,
-          "theme": "dark",
-          "secondaryTheme": "dark",
-          "secondarySlide": 7
-        },
-        {
-          "label": "T-Rex legs",
-          "slide": 8,
-          "theme": "dark",
-          "secondaryTheme": "dark",
-          "secondarySlide": 9
+          "syncVideos": true
         },
         {
           "label": "Hatchback",
-          "slide": 10,
+          "slide": 13,
           "theme": "dark",
-          "secondaryTheme": "dark",
-          "syncVideos": true,
-          "secondarySlide": 11
+          "syncVideos": true
         },
         {
           "label": "Elephant",
-          "slide": 12,
+          "slide": 15,
           "theme": "dark",
           "syncVideos": true
         }

@@ -1,0 +1,34 @@
+{
+  "source": "gpt_proxy_geom/assets/pug_running.0034e832.mp4",
+  "originalBytes": 3145434,
+  "recipe": {
+    "version": 2,
+    "codec": "libvpx-vp9",
+    "desktop": {
+      "edge": 1280,
+      "crf": 30
+    },
+    "mobile": {
+      "edge": 720,
+      "crf": 33
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "file": "e6783f8f7efd6c8061af-desktop.webm",
+      "bytes": 1936413,
+      "width": 774,
+      "height": 438,
+      "duration": 11.25,
+      "retainedOriginal": false
+    },
+    "mobile": {
+      "file": "e6783f8f7efd6c8061af-mobile.webm",
+      "bytes": 1455580,
+      "width": 720,
+      "height": 406,
+      "duration": 11.25,
+      "retainedOriginal": false
+    }
+  }
+}
