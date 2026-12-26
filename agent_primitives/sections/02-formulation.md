@@ -40,7 +40,7 @@ For GPT6 and other proprietary models, the internal implementation of $\mathcal 
 
 Current research efforts seek to improve the observable quantities: the geometric language available to the agent (the DSL in which the program $\Gamma$ is expressed), the tools, and the evaluation feedback used to guide revisions.
 
-**Coding agents are astonishingly at**
+**Coding agents are astonishing at**
 
 - The Pareto frontier of reconstruction / generation vs parsimony tradeoff.
 - Fitting and inferring the parameters of arbitrary geometry and motion representations.
