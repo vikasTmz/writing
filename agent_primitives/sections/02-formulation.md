@@ -40,11 +40,13 @@ For GPT6 and other proprietary models, the internal implementation of $\mathcal 
 
 Current research efforts seek to improve the observable quantities: the geometric language available to the agent (the DSL in which the program $\Gamma$ is expressed), the tools, and the evaluation feedback used to guide revisions.
 
-### Agents are astonishing good at:
+**Coding agents are astonishingly at**
 
 - The Pareto frontier of reconstruction / generation vs parsimony tradeoff.
 - Fitting and inferring the parameters of arbitrary geometry and motion representations.
 - Semantic decomposition and generating object and scene hierarchies.
+
+Modeling 3D geometry, appearance, and motion involves both discrete choices and continuous parameters. These decisions are coupled, making learning and optimization challenging. Agents with visual reasoning and coding capabilities could enable new surface, volumetric, and motion representations—or make older ones practical again—much as advances in autodiff, GPUs, and imaging helped enable NeRFs, GSplats.
 
 </br>
 
